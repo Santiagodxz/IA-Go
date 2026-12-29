@@ -1,0 +1,75 @@
+{
+  "id": "u08", "titulo": "Automatización", "lema": "Conecta apps e IA para que el trabajo repetido se haga solo.", "color": "#6FE0FF", "motivo": "automatizacion",
+  "lecciones": [
+    {
+      "id": "u08-l1", "titulo": "Si pasa esto, haz aquello", "resumen": "Todo flujo tiene un disparador, pasos y un resultado.",
+      "pasos": [
+        { "t": "teoria", "h": "Qué es automatizar", "p": ["Una **automatización** es una serie de pasos que se ejecutan solos cuando ocurre algo. Ese «algo» es el **disparador** (trigger).", "Herramientas como n8n, Make o Zapier permiten armarlas conectando bloques, sin escribir mucho código."], "fig": { "flujo": ["Llega un formulario", "Guardar en hoja", "Avisar al equipo"] }, "clave": "Disparador → pasos → resultado." },
+        { "t": "clasifica", "q": "¿Disparador o acción?", "g": { "Disparador": ["Llega un correo", "Son las 8:00 del lunes"], "Acción": ["Enviar un mensaje", "Agregar una fila a la hoja"] }, "x": "El disparador inicia; la acción hace." },
+        { "t": "teoria", "h": "Qué vale la pena automatizar", "p": ["Buenas candidatas: tareas **repetidas**, con **reglas claras** y de **bajo riesgo** si algo falla.", "Malas candidatas: decisiones delicadas, casos siempre distintos o algo que haces una vez al año."], "clave": "Repetido + claro + bajo riesgo = buena candidata." },
+        { "t": "opcion", "q": "¿Qué automatizarías primero?", "o": ["Copiar cada inscripción a una hoja", "Decidir a quién expulsar del club", "Elegir tu carrera", "Una tarea que ocurre cada 3 años"], "x": "Es repetida, clara y un error se corrige fácil." },
+        { "t": "opcion", "q": "Una tarea toma 5 minutos y la haces 60 veces al mes. ¿Cuánto tiempo ocupa?", "o": ["5 horas", "3 horas", "30 minutos", "12 horas"], "x": "5 × 60 = 300 minutos = 5 horas. Si automatizarla toma 4 horas, se paga en el primer mes." },
+        { "t": "teoria", "h": "Tipos de disparador", "p": ["**Por evento**: algo ocurre en una app. **Por horario**: cada día, cada lunes. **Manual**: alguien pulsa un botón."], "clave": "Elige el disparador por cuándo hace falta el resultado." },
+        { "t": "pares", "q": "Une cada necesidad con su disparador", "p": [["Resumen semanal de tareas", "Por horario"], ["Responder a un formulario", "Por evento"], ["Generar un informe cuando lo pidas", "Manual"]], "x": "El momento del resultado decide el disparador." },
+        { "t": "vf", "q": "Conviene hacer la tarea a mano unas cuantas veces antes de automatizarla.", "r": true, "x": "Así conoces los pasos y las excepciones. Automatizar un proceso confuso solo produce confusión más rápida." }
+      ]
+    },
+    {
+      "id": "u08-l2", "titulo": "APIs y webhooks", "resumen": "Las API son para pedir; los webhooks, para que te avisen.",
+      "pasos": [
+        { "t": "teoria", "h": "API: el menú de una app", "p": ["Una **API** define qué puede pedirle un programa a otro y cómo. Funciona como un restaurante: pides del menú y la cocina responde, sin que veas cómo cocinan.", "En la web suele usar HTTP: `GET` para leer, `POST` para enviar o crear."], "clave": "Petición con reglas claras, respuesta con formato conocido." },
+        { "t": "opcion", "q": "¿Qué método HTTP usas para leer la lista de tareas?", "o": ["GET", "POST", "DELETE", "JSON"], "x": "GET lee sin modificar. JSON es un formato, no un método." },
+        { "t": "teoria", "h": "JSON y códigos de estado", "p": ["Las respuestas suelen venir en **JSON**. El **código de estado** dice cómo salió: **200** bien, **401** falta identificarse, **404** no existe, **429** demasiadas peticiones, **500** falló el servidor."], "fig": { "codigo": "GET /tareas/7\n\n200 OK\n{ \"id\": 7, \"titulo\": \"Leer capítulo 3\", \"lista\": false }" }, "clave": "2xx bien, 4xx revisa tu petición, 5xx falló el otro lado." },
+        { "t": "pares", "q": "Une el código con lo que harías", "p": [["200", "Seguir con el flujo"], ["401", "Revisar la clave de acceso"], ["429", "Esperar y reintentar"], ["404", "Revisar la dirección"]], "x": "Leer el código evita adivinar." },
+        { "t": "teoria", "h": "Webhooks: no llames, te avisamos", "p": ["Con una API preguntas: «¿hay algo nuevo?». Con un **webhook** la otra app te envía los datos a tu dirección en cuanto ocurre.", "En n8n, el nodo Webhook tiene dos direcciones: una de **prueba**, para ver llegar los datos en el editor, y una de **producción**, que funciona con el flujo publicado."], "clave": "API: tú preguntas. Webhook: te avisan." },
+        { "t": "clasifica", "q": "¿Llamada a API o webhook?", "g": { "Llamada a API": ["Tu flujo pide el clima de mañana", "Consultas el estado de un pedido"], "Webhook": ["La tienda te avisa al instante de una venta", "Un formulario envía sus datos a tu dirección"] }, "x": "Mira quién inicia la conversación." },
+        { "t": "vf", "q": "Está bien publicar tu clave de API en un repositorio público si el proyecto es escolar.", "r": false, "x": "Hay programas que rastrean claves todo el tiempo y pueden gastar tu dinero. Guárdalas como secretos o variables de entorno." },
+        { "t": "completa", "q": "Completa esta petición en Python", "codigo": true, "f": "import os, requests\nclave = os.___[\"API_KEY\"]\nr = requests.___(\"https://api.ejemplo.com/tareas\",\n    headers={\"Authorization\": f\"Bearer {clave}\"})\nprint(r.json())", "r": ["environ", "get"], "e": ["publicar", "sleep"], "x": "La clave se lee del entorno, nunca se escribe en el código." }
+      ]
+    },
+    {
+      "id": "u08-l3", "titulo": "IA dentro del flujo", "resumen": "La IA entiende texto desordenado; las reglas deciden lo demás.",
+      "pasos": [
+        { "t": "teoria", "h": "Dónde encaja un LLM", "p": ["Los flujos clásicos necesitan datos ordenados. Un LLM añade la pieza que faltaba: entender **lenguaje libre**.", "Usos típicos: **clasificar** mensajes, **extraer** datos de un texto, **resumir** y **redactar** borradores."], "fig": { "flujo": ["Correo", "LLM: clasifica", "Regla: ¿urgente?", "Avisar o archivar"] }, "clave": "IA para interpretar, reglas para decidir lo simple." },
+        { "t": "clasifica", "q": "¿Paso con IA o regla simple?", "g": { "Con IA": ["Saber si un comentario es una queja", "Sacar la fecha de un correo escrito a mano alzada"], "Regla simple": ["Si el total supera 100, avisar", "Copiar un campo a otra hoja"] }, "x": "Una regla es más barata, rápida y predecible. Usa IA solo donde la regla no llega." },
+        { "t": "teoria", "h": "Pide salidas que el flujo entienda", "p": ["El siguiente bloque espera un dato exacto, no un párrafo. Pide JSON y limita las opciones.", "Agrega siempre una salida de escape como «otro» o «no_seguro»."], "fig": { "codigo": "Clasifica el mensaje. Responde solo JSON:\n{ \"tipo\": \"queja\" | \"pregunta\" | \"no_seguro\" }" }, "clave": "Opciones cerradas más un «no seguro»." },
+        { "t": "opcion", "q": "¿Por qué incluir la opción «no_seguro»?", "o": ["Para enviar los casos dudosos a una persona", "Para gastar más tokens", "Para que el flujo se detenga siempre", "Porque JSON lo exige"], "x": "Sin esa salida, el modelo se ve forzado a elegir mal." },
+        { "t": "lab", "lab": "flujo", "q": "Arma el flujo de una tienda de cómics", "x": "Disparador por evento, IA que clasifica y una regla que manda lo delicado a una persona. Es un patrón que sirve en casi cualquier negocio." },
+        { "t": "teoria", "h": "Persona en el circuito", "p": ["**Human in the loop** significa que una persona aprueba antes de un paso importante: enviar, pagar, borrar, publicar.", "La IA prepara el borrador y la persona decide."], "clave": "Cuanto más difícil de deshacer, más necesaria la aprobación." },
+        { "t": "varias", "q": "¿Dónde pondrías aprobación humana?", "si": ["Antes de devolver dinero", "Antes de escribir a 5.000 clientes", "Antes de borrar registros"], "no": ["Antes de guardar una copia", "Antes de contar mensajes"], "x": "Acciones costosas o irreversibles." },
+        { "t": "opcion", "q": "Quieres resumir 200 comentarios cada viernes. ¿Qué flujo sirve?", "o": ["Horario → leer comentarios → LLM resume → enviar", "Webhook → borrar comentarios → LLM → archivar", "Manual → LLM resume → esperar → leer comentarios", "Horario → enviar → LLM resume → leer comentarios"], "x": "Disparador por horario, datos, IA y entrega." }
+      ]
+    },
+    {
+      "id": "u08-l4", "titulo": "Flujos que no se caen", "resumen": "Reintentos, idempotencia, registros y alertas: lo que separa una demo de algo real.",
+      "pasos": [
+        { "t": "teoria", "h": "Todo falla alguna vez", "p": ["Se cae una API, cambia un formato, se acaba el saldo. Un flujo serio lo prevé.", "**Reintentos con espera creciente** (1 s, 2 s, 4 s…) resuelven fallos pasajeros sin saturar el servicio."], "clave": "Espera cada vez más entre intentos y pon un máximo." },
+        { "t": "opcion", "q": "Una API responde 429, demasiadas peticiones. ¿Qué haces?", "o": ["Esperar y reintentar cada vez con más pausa", "Reintentar enseguida hasta que responda bien", "Cambiar GET por POST y volver a llamar", "Crear más claves para esquivar el límite"], "x": "Insistir de golpe empeora el problema." },
+        { "t": "teoria", "h": "Idempotencia", "p": ["Una palabra rara para algo útil: repetir la operación **no cambia el resultado**. Si un reintento cobra dos veces, no es idempotente.", "La solución habitual es un **identificador único** por operación: si ya se procesó, se ignora."], "clave": "Que repetir sea seguro." },
+        { "t": "opcion", "q": "Tu flujo se repitió por un corte y envió dos veces el mismo correo. ¿Qué faltó?", "o": ["Comprobar un identificador ya procesado", "Usar un modelo de lenguaje más grande", "Bajar la temperatura del modelo", "Agregar un segundo disparador igual"], "x": "Guardar qué se envió permite saltarse los repetidos." },
+        { "t": "teoria", "h": "Ver qué pasó", "p": ["**Registros** (logs): qué entró, qué salió y cuándo. **Alertas**: aviso cuando algo falla. **Plan B**: qué ocurre si la IA no responde.", "Un flujo que falla en silencio es peor que no tenerlo."], "clave": "Si no puedes ver un error, no puedes arreglarlo." },
+        { "t": "pares", "q": "Une cada práctica con el problema que resuelve", "p": [["Reintento con espera", "La API falló un momento"], ["Identificador único", "Acciones duplicadas"], ["Alerta", "Nadie se enteró del fallo"], ["Plan B", "La IA no responde"]], "x": "Cuatro hábitos que evitan casi todos los sustos." },
+        { "t": "vf", "q": "Si el flujo funcionó en la primera prueba, ya está listo para usarse con clientes.", "r": false, "x": "Falta probar casos raros: datos vacíos, textos enormes, servicios caídos." },
+        { "t": "orden", "q": "Ordena cómo poner un flujo en marcha", "o": ["Entender el proceso a mano", "Construir la versión simple", "Probar con casos raros", "Activar con revisión humana", "Medir y dar más autonomía"], "x": "La confianza se gana con datos, poco a poco." }
+      ]
+    }
+  ],
+  "jefe": {
+    "titulo": "La fábrica invisible",
+    "preguntas": [
+      { "t": "opcion", "q": "¿Qué inicia una automatización?", "o": ["El disparador", "La alerta", "El registro", "El reranker"], "x": "Puede ser un evento, un horario o un clic." },
+      { "t": "opcion", "q": "Quieres enterarte al instante de cada venta sin preguntar cada minuto. ¿Qué usas?", "o": ["Webhook", "GET cada segundo", "Un PDF", "Dropout"], "x": "La tienda te avisa cuando ocurre." },
+      { "t": "vf", "q": "Usar un LLM para comprobar si un número es mayor que 100 es buena idea.", "r": false, "x": "Una regla simple es exacta, gratis e inmediata." },
+      { "t": "pares", "q": "Une el código con su familia", "p": [["204", "Salió bien"], ["403", "No tienes permiso"], ["503", "El servicio no está disponible"]], "x": "2xx bien, 4xx petición, 5xx servidor." },
+      { "t": "opcion", "q": "¿Dónde guardas una clave de API?", "o": ["En variables de entorno o un gestor de secretos", "En el código, junto a donde se utiliza", "En el nombre del flujo, para no olvidarla", "En un comentario del repositorio público"], "x": "Fuera del código y fuera de la vista." },
+      { "t": "varias", "q": "¿Qué hace confiable a un flujo?", "si": ["Registros", "Alertas", "Reintentos con límite"], "no": ["Fallar en silencio", "Reintentar sin parar"], "x": "Ver, avisar y recuperarse." },
+      { "t": "orden", "q": "Ordena este flujo de soporte", "o": ["Llega un mensaje", "La IA lo clasifica", "La regla elige el camino", "Una persona atiende las quejas"], "x": "Interpretar, decidir, actuar." },
+      { "t": "opcion", "q": "«Repetir la operación no cambia el resultado» define…", "o": ["Idempotencia", "Temperatura", "Clustering", "Webhook"], "x": "Imprescindible cuando hay reintentos." }
+    ]
+  },
+  "fuentes": [
+    { "nombre": "Documentación de n8n", "url": "https://docs.n8n.io/", "nota": "Flujos, disparadores, nodos de IA y aprobación humana (en inglés)." },
+    { "nombre": "Nodo Webhook de n8n", "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/", "nota": "Direcciones de prueba y de producción (en inglés)." },
+    { "nombre": "HTTP en MDN", "url": "https://developer.mozilla.org/es/docs/Web/HTTP", "nota": "Métodos, cabeceras y códigos de estado, en español." }
+  ]
+}

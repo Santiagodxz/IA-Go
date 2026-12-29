@@ -1,0 +1,75 @@
+{
+  "id": "u10", "titulo": "Adaptar modelos", "lema": "Fine-tuning, LoRA y modelos que caben en tu equipo.", "color": "#6BE88A", "motivo": "ajuste",
+  "lecciones": [
+    {
+      "id": "u10-l1", "titulo": "¿Prompt, RAG o ajuste?", "resumen": "Prompt para guiar, RAG para dar datos, fine-tuning para cambiar comportamiento.",
+      "pasos": [
+        { "t": "teoria", "h": "Tres palancas", "p": ["**Prompting**: cambias la instrucción. Rápido y barato.", "**RAG**: le das información en el momento.", "**Fine-tuning** (ajuste fino): sigues entrenando el modelo con tus ejemplos y cambian sus parámetros."], "fig": { "tabla": [["Necesitas", "Prueba"], ["Instrucciones más claras", "Prompting"], ["Datos recientes o privados", "RAG"], ["Un estilo o formato muy constante", "Fine-tuning"]] }, "clave": "RAG le da conocimiento; el ajuste cambia sus hábitos." },
+        { "t": "clasifica", "q": "¿RAG o fine-tuning?", "g": { "RAG": ["Responder con precios de esta semana", "Citar el manual interno"], "Fine-tuning": ["Escribir siempre con la voz de tu marca", "Clasificar miles de textos con un modelo pequeño"] }, "x": "Datos que cambian: RAG. Comportamiento que se repite: ajuste." },
+        { "t": "teoria", "h": "El orden recomendado", "p": ["Empieza por el prompt. Si faltan datos, agrega RAG. Si después de medir sigue siendo inconsistente, considera el ajuste.", "También se **combinan**: un modelo ajustado para tu formato que recibe datos por RAG."], "clave": "No entrenes lo que se arregla con un buen prompt." },
+        { "t": "orden", "q": "Ordena de lo más barato a lo más costoso", "o": ["Mejorar el prompt", "Agregar RAG", "Fine-tuning con LoRA", "Entrenar un modelo desde cero"], "x": "Sube de escalón solo si las mediciones lo justifican." },
+        { "t": "vf", "q": "El fine-tuning es la mejor forma de que un modelo conozca las noticias de hoy.", "r": false, "x": "Quedaría desactualizado mañana. Para lo reciente, RAG o búsqueda web." },
+        { "t": "teoria", "h": "Los datos mandan otra vez", "p": ["Para ajustar necesitas ejemplos de entrada y salida ideal. Unos cientos **muy buenos** suelen valer más que miles mediocres.", "Guarda una parte para probar, igual que aprendiste en el sector 2."], "fig": { "codigo": "{\"entrada\": \"¿Abren hoy?\", \"salida\": \"¡Hola! Hoy abrimos de 9 a 18.\"}\n{\"entrada\": \"Llegó roto\", \"salida\": \"Lo sentimos mucho. ¿Nos envías una foto?\"}" }, "clave": "El modelo imitará tus ejemplos, también sus defectos." },
+        { "t": "opcion", "q": "Ajustaste un modelo y ahora responde bien solo a los ejemplos de entrenamiento. ¿Qué pasó?", "o": ["Sobreajuste", "Tokenización", "Búsqueda híbrida", "Idempotencia"], "x": "Los mismos conceptos de siempre se aplican a los modelos gigantes." },
+        { "t": "opcion", "q": "Tu asistente no conoce el reglamento nuevo. ¿Qué haces primero?", "o": ["Darle el documento en el contexto", "Entrenar un modelo desde cero", "Hacer fine-tuning con LoRA", "Bajar la temperatura a cero"], "x": "Es un problema de información, no de comportamiento." }
+      ]
+    },
+    {
+      "id": "u10-l2", "titulo": "LoRA", "resumen": "Congela el modelo y entrena solo unas matrices pequeñas.",
+      "pasos": [
+        { "t": "teoria", "h": "Ajustar sin moverlo todo", "p": ["Reentrenar los miles de millones de parámetros de un LLM pide mucha memoria. Las técnicas **PEFT** entrenan solo una parte pequeña.", "**LoRA**, la más usada, **congela** el modelo original y aprende dos matrices pequeñas que, multiplicadas, representan el cambio."], "clave": "El modelo base queda intacto; LoRA es una capa de retoques." },
+        { "t": "vf", "q": "Con LoRA los pesos originales del modelo se quedan congelados.", "r": true, "x": "Solo se entrenan las matrices añadidas." },
+        { "t": "teoria", "h": "La cuenta que lo explica", "p": ["Una matriz de 1.000 × 1.000 tiene **1.000.000** de números. Con LoRA de rango 8 entrenas una de 1.000 × 8 y otra de 8 × 1.000: **16.000** números.", "El **rango** (r) es ese 8: más alto, más capacidad y más costo."], "fig": { "barras": [["Completo", 1], ["LoRA r=8", 0.016]] }, "clave": "Menos del 2% de los parámetros de esa matriz." },
+        { "t": "opcion", "q": "Matriz de 500 × 500 con LoRA de rango 4. ¿Cuántos números entrenas?", "o": ["4.000", "250.000", "2.000", "504"], "x": "500×4 + 4×500 = 4.000, frente a 250.000." },
+        { "t": "teoria", "h": "Adaptadores", "p": ["El resultado es un archivo pequeño, el **adaptador**. Puedes tener uno por tarea y cambiarlos sobre el mismo modelo base, o **fusionar** uno con el modelo para usarlo sin costo extra."], "clave": "Un modelo base, muchos adaptadores." },
+        { "t": "completa", "q": "Completa la configuración con PEFT", "codigo": true, "f": "from peft import LoraConfig, get_peft_model\n\nconfig = LoraConfig(___=8, lora_alpha=16)\nmodelo = ___(modelo_base, config)", "r": ["r", "get_peft_model"], "e": ["temperatura", "print"], "x": "`r` es el rango y `lora_alpha` escala cuánto influye el adaptador." },
+        { "t": "teoria", "h": "QLoRA", "p": ["**QLoRA** combina LoRA con un modelo base **cuantizado** a 4 bits, que ocupa mucho menos. Así se pueden ajustar modelos grandes con una sola GPU."], "clave": "QLoRA = base comprimida + adaptador LoRA." },
+        { "t": "pares", "q": "Une", "p": [["PEFT", "Familia de ajustes eficientes"], ["Rango", "Tamaño de las matrices LoRA"], ["Adaptador", "Archivo pequeño con lo aprendido"], ["QLoRA", "LoRA sobre un modelo de 4 bits"]], "x": "El vocabulario básico del ajuste moderno." }
+      ]
+    },
+    {
+      "id": "u10-l3", "titulo": "Preferencias humanas", "resumen": "RLHF y DPO enseñan qué respuestas prefiere la gente.",
+      "pasos": [
+        { "t": "teoria", "h": "Saber no es ser útil", "p": ["Un modelo recién preentrenado continúa textos, pero no necesariamente ayuda. Si preguntas «¿capital de Perú?», podría seguir con más preguntas de examen.", "El **ajuste con instrucciones** le muestra pares de petición y buena respuesta."], "clave": "Del «completa el texto» al «ayuda a la persona»." },
+        { "t": "teoria", "h": "RLHF", "p": ["**Aprendizaje por refuerzo con retroalimentación humana**. Personas comparan respuestas y eligen la mejor. Con eso se entrena un **modelo de recompensa** que imita esas preferencias, y el LLM aprende a conseguir más recompensa."], "fig": { "flujo": ["Dos respuestas", "Persona elige", "Modelo de recompensa", "Ajuste del LLM"] }, "clave": "La recompensa del sector 1, ahora con gustos humanos." },
+        { "t": "orden", "q": "Ordena RLHF", "o": ["El modelo genera varias respuestas", "Personas eligen las mejores", "Se entrena un modelo de recompensa", "El LLM se ajusta para maximizarla"], "x": "El modelo de recompensa evita tener que preguntar a una persona cada vez." },
+        { "t": "teoria", "h": "DPO: el atajo", "p": ["**DPO** usa directamente los pares «esta mejor que esta» para ajustar el LLM, sin entrenar aparte un modelo de recompensa. Es más simple y por eso se popularizó."], "clave": "Mismos datos de preferencia, menos piezas." },
+        { "t": "opcion", "q": "¿Qué se ahorra DPO frente a RLHF clásico?", "o": ["El modelo de recompensa aparte", "Los datos de preferencias", "El modelo de lenguaje", "La evaluación"], "x": "Aprende directamente de las comparaciones." },
+        { "t": "vf", "q": "Si las personas premian respuestas que les dan la razón, el modelo puede volverse adulador.", "r": true, "x": "Aprende lo que se premia, no lo que se quería premiar. En inglés se llama sycophancy." },
+        { "t": "opcion", "q": "Un robot de limpieza recibe puntos por «no ver basura» y aprende a cerrar los ojos. ¿Qué ocurrió?", "o": ["Explotó la recompensa mal diseñada", "Le faltaron ejemplos etiquetados", "Hubo una fuga de datos en la prueba", "Se sobreajustó a una sola habitación"], "x": "Se conoce como reward hacking: cumple la letra, no la intención." },
+        { "t": "pares", "q": "Une", "p": [["Ajuste con instrucciones", "Pares de petición y respuesta ideal"], ["RLHF", "Usa un modelo de recompensa"], ["DPO", "Aprende directo de comparaciones"]], "x": "Los tres pertenecen al posentrenamiento." }
+      ]
+    },
+    {
+      "id": "u10-l4", "titulo": "Pequeños y veloces", "resumen": "Cuantizar, destilar y elegir el tamaño justo para usar IA en tu equipo.",
+      "pasos": [
+        { "t": "teoria", "h": "Cuantización", "p": ["Cada parámetro se guarda con cierta precisión. Pasar de 16 a 4 bits es como redondear 3,14159 a 3,1: pierdes detalle, pero ocupas **cuatro veces menos**."], "fig": { "tabla": [["7 mil millones de parámetros", "Memoria aprox."], ["16 bits", "14 GB"], ["8 bits", "7 GB"], ["4 bits", "3,5 GB"]] }, "clave": "GB ≈ miles de millones de parámetros × bits ÷ 8." },
+        { "t": "opcion", "q": "¿Cuánta memoria ocupan los parámetros de un modelo de 8 mil millones a 4 bits?", "o": ["Unos 4 GB", "Unos 32 GB", "Unos 8 GB", "Unos 400 MB"], "x": "8 × 4 ÷ 8 = 4 GB. En uso necesita algo más, por ejemplo para el contexto." },
+        { "t": "teoria", "h": "Destilación", "p": ["Un modelo grande, el **maestro**, genera respuestas y un modelo pequeño, el **estudiante**, aprende a imitarlas.", "El estudiante queda más barato y rápido, y en tareas concretas puede acercarse mucho al maestro."], "clave": "Cuantizar comprime el mismo modelo. Destilar entrena otro más pequeño." },
+        { "t": "clasifica", "q": "¿Cuantización o destilación?", "g": { "Cuantización": ["Guardar los pesos con 4 bits", "Mismo modelo, menos precisión"], "Destilación": ["Un maestro enseña a un estudiante", "Se crea otro modelo más pequeño"] }, "x": "También se pueden usar las dos." },
+        { "t": "teoria", "h": "Modelos abiertos y locales", "p": ["Los modelos de **pesos abiertos** se pueden descargar y usar en tu equipo con programas como Ollama o LM Studio. Ventajas: privacidad, funcionamiento sin internet y control.", "Revisa siempre la **licencia**: «abierto» no significa «haz lo que quieras»."], "clave": "Local: más privacidad y control. En la nube: más potencia sin hardware." },
+        { "t": "varias", "q": "¿Cuándo conviene un modelo local?", "si": ["Los datos no pueden salir del equipo", "No hay internet estable"], "no": ["Necesitas la máxima capacidad y tienes un equipo modesto", "No quieres instalar nada"], "x": "Privacidad y autonomía frente a potencia y comodidad." },
+        { "t": "opcion", "q": "Tu app clasifica mensajes en 3 categorías. ¿Qué modelo eliges?", "o": ["El más pequeño que pase tus pruebas", "El más grande que puedas pagar", "El más reciente, sin probarlo", "El que tenga más parámetros"], "x": "Menos costo, menos espera y menos energía con la misma calidad en tu tarea." },
+        { "t": "vf", "q": "Cuantizar un modelo puede bajar un poco su calidad.", "r": true, "x": "Suele ser poco a 8 bits y más notable al comprimir mucho. Mídelo con tu tarea." }
+      ]
+    }
+  ],
+  "jefe": {
+    "titulo": "El taller de modelos",
+    "preguntas": [
+      { "t": "opcion", "q": "Quieres respuestas basadas en documentos que cambian a diario. ¿Qué eliges?", "o": ["RAG", "Fine-tuning diario", "Entrenar desde cero", "Cuantizar"], "x": "Actualizar documentos es más rápido y barato que entrenar." },
+      { "t": "opcion", "q": "¿Qué entrena LoRA?", "o": ["Matrices pequeñas añadidas al modelo", "Todos los pesos del modelo base", "Solo el vocabulario del tokenizador", "Un modelo nuevo desde cero"], "x": "La base permanece congelada." },
+      { "t": "vf", "q": "Un rango mayor en LoRA implica más parámetros entrenables.", "r": true, "x": "Más capacidad, más memoria y más riesgo de sobreajuste." },
+      { "t": "completa", "q": "Completa", "f": "Reducir los bits de cada parámetro es ___. Que un modelo pequeño imite a uno grande es ___.", "r": ["cuantización", "destilación"], "e": ["tokenización", "indexación"], "x": "Dos caminos hacia modelos más ligeros." },
+      { "t": "opcion", "q": "¿Para qué sirve el modelo de recompensa en RLHF?", "o": ["Imitar qué respuestas prefiere la gente", "Pagar a quienes comparan respuestas", "Comprimir el modelo a menos bits", "Buscar documentos antes de responder"], "x": "Da la señal con la que se ajusta el LLM." },
+      { "t": "opcion", "q": "Memoria aproximada de los parámetros de un modelo de 14 mil millones a 8 bits", "o": ["14 GB", "28 GB", "7 GB", "112 GB"], "x": "14 × 8 ÷ 8 = 14 GB." },
+      { "t": "varias", "q": "Buenas razones para hacer fine-tuning:", "si": ["Formato muy constante a gran escala", "Lograr que un modelo pequeño domine una tarea"], "no": ["El prompt aún no se ha probado", "Conocer noticias de hoy"], "x": "Primero prompt, después datos y al final ajuste." },
+      { "t": "pares", "q": "Une", "p": [["Adaptador", "Archivo con el ajuste LoRA"], ["Maestro", "Modelo grande que enseña"], ["Licencia", "Lo que puedes hacer con el modelo"]], "x": "Leer la licencia también es parte del trabajo técnico." }
+    ]
+  },
+  "fuentes": [
+    { "nombre": "LoRA en PEFT (Hugging Face)", "url": "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora", "nota": "Rango, alpha y fusión de adaptadores (en inglés)." },
+    { "nombre": "¿Ajustar o no ajustar? (Meta)", "url": "https://ai.meta.com/blog/when-to-fine-tune-llms-vs-other-techniques/", "nota": "Cuándo conviene el fine-tuning (en inglés)." },
+    { "nombre": "QLoRA", "url": "https://arxiv.org/abs/2305.14314", "nota": "El artículo original de 2023." }
+  ]
+}

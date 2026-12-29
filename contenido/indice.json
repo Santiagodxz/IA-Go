@@ -1,0 +1,16 @@
+{
+  "sectores": [
+    "01-primer-contacto.json",
+    "02-datos.json",
+    "03-redes.json",
+    "04-lenguaje.json",
+    "05-prompts.json",
+    "06-embeddings.json",
+    "07-rag.json",
+    "08-automatizacion.json",
+    "09-agentes.json",
+    "10-ajuste.json",
+    "11-generativa.json",
+    "12-responsable.json"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "u06", "titulo": "Embeddings", "lema": "Convertir significado en coordenadas.", "color": "#A99CFF", "motivo": "embeddings",
+  "lecciones": [
+    {
+      "id": "u06-l1", "titulo": "Significado en números", "resumen": "Un embedding es una lista de números que ubica algo según su significado.",
+      "pasos": [
+        { "t": "teoria", "h": "El problema del one-hot", "p": ["Con one-hot, «gato», «felino» y «tornillo» están todos igual de lejos. El número no dice nada del significado. Además, con 50.000 palabras necesitas 50.000 columnas casi llenas de ceros."], "clave": "Hace falta una representación corta y con sentido." },
+        { "t": "teoria", "h": "Un mapa de significados", "p": ["Un **embedding** es un **vector**, una lista de números, que coloca una palabra, frase o imagen en un espacio. Lo que significa algo parecido queda **cerca**.", "Es como un mapa: las ciudades tienen dos coordenadas; las palabras, cientos."], "fig": { "tabla": [["Palabra", "Vector (simplificado)"], ["gato", "[0.81, 0.30, 0.02]"], ["felino", "[0.79, 0.33, 0.05]"], ["tornillo", "[−0.40, 0.10, 0.88]"]] }, "clave": "Cerca en el espacio = parecido en significado." },
+        { "t": "opcion", "q": "¿Qué par debería tener embeddings más cercanos?", "o": ["guitarra y violín", "guitarra y lunes", "violín y factura", "lunes y tornillo"], "x": "Comparten contextos: música, instrumentos, cuerdas." },
+        { "t": "vf", "q": "Los números de un embedding los escribe a mano una persona experta.", "r": false, "x": "Los aprende un modelo viendo en qué contextos aparece cada cosa." },
+        { "t": "teoria", "h": "Dimensiones", "p": ["Cada número del vector es una **dimensión**. Los modelos de embeddings suelen usar desde unos cientos hasta algunos miles.", "Normalmente no se puede decir «esta dimensión mide lo peludo»: el significado está repartido entre todas."], "clave": "Más dimensiones captan más matices, pero ocupan y cuestan más." },
+        { "t": "completa", "q": "Completa", "f": "Un embedding es un ___ que representa el ___ de un texto.", "r": ["vector", "significado"], "e": ["archivo", "tamaño"], "x": "También hay embeddings de imágenes, audio y usuarios." },
+        { "t": "opcion", "q": "¿Por qué no usar embeddings con 100.000 dimensiones «por si acaso»?", "o": ["Cuestan más memoria y tiempo sin garantía de mejora", "Los vectores solo admiten hasta 1.000 números", "Con tantas dimensiones se pierde todo el significado", "Solo se pueden usar con imágenes y no con texto"], "x": "Hay que equilibrar calidad y costo." },
+        { "t": "clasifica", "q": "¿One-hot o embedding?", "g": { "One-hot": ["Todas las palabras a la misma distancia", "Casi todo son ceros"], "Embedding": ["Palabras parecidas quedan cerca", "Vector compacto y denso"] }, "x": "Los embeddings son densos: casi todos sus números aportan algo." }
+      ]
+    },
+    {
+      "id": "u06-l2", "titulo": "Medir parecidos", "resumen": "La similitud coseno compara la dirección de dos vectores.",
+      "pasos": [
+        { "t": "teoria", "h": "Comparar direcciones", "p": ["Imagina cada vector como una flecha desde el centro. La **similitud coseno** mira el ángulo entre dos flechas:", "**1**: misma dirección, muy parecidos. **0**: ángulo recto, sin relación. **−1**: direcciones opuestas."], "clave": "El coseno mira la dirección, no el largo de la flecha." },
+        { "t": "pares", "q": "Une el valor con su lectura", "p": [["0,97", "Casi lo mismo"], ["0,02", "Sin relación clara"], ["−0,95", "Direcciones opuestas"]], "x": "En la práctica, muchos modelos de texto rara vez dan valores muy negativos." },
+        { "t": "lab", "lab": "vectores", "q": "Explora un mapa de palabras", "x": "Al girar tu flecha cambian los vecinos. Buscar por significado es exactamente eso: encontrar las flechas más alineadas." },
+        { "t": "teoria", "h": "La fórmula", "p": ["Se multiplican los vectores número a número y se suma (**producto punto**). Después se divide entre sus longitudes."], "fig": { "codigo": "import numpy as np\n\ndef coseno(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))" }, "clave": "Si los vectores ya miden 1, el coseno es solo el producto punto." },
+        { "t": "opcion", "q": "¿Cuál es el producto punto de [1, 2] y [3, 1]?", "o": ["5", "7", "6", "3"], "x": "1×3 + 2×1 = 5." },
+        { "t": "opcion", "q": "¿Cuál es la similitud coseno entre [1, 0] y [0, 1]?", "o": ["0", "1", "−1", "2"], "x": "Forman un ángulo recto: su producto punto es 0." },
+        { "t": "vf", "q": "Si duplicas el largo de un vector sin cambiar su dirección, el coseno con otro vector cambia.", "r": false, "x": "El largo se cancela al dividir. Solo importa el ángulo." },
+        { "t": "teoria", "h": "Cuidado con el umbral", "p": ["No existe un «0,8 = parecido» universal. Cada modelo reparte sus valores a su manera.", "Prueba con pares que conozcas y elige el umbral según esos resultados. Y no mezcles: solo se comparan vectores creados por el **mismo modelo**."], "clave": "Mismo modelo para todo lo que quieras comparar." },
+        { "t": "vf", "q": "Puedes comparar un vector del modelo A con otro del modelo B si tienen el mismo tamaño.", "r": false, "x": "Cada modelo tiene su propio «mapa». Las coordenadas no coinciden." }
+      ]
+    },
+    {
+      "id": "u06-l3", "titulo": "Buscar por significado", "resumen": "La búsqueda semántica encuentra ideas, no solo palabras iguales.",
+      "pasos": [
+        { "t": "teoria", "h": "Más allá de las palabras exactas", "p": ["Una búsqueda por palabras de «mi celular no prende» no encontrará «el teléfono no enciende». No comparten casi nada.", "La **búsqueda semántica** compara embeddings, así que sí los relaciona."], "fig": { "flujo": ["Consulta", "Embedding", "Comparar con todos", "Los más cercanos"] }, "clave": "Mismo significado, distintas palabras: la semántica lo resuelve." },
+        { "t": "orden", "q": "Ordena cómo montar una búsqueda semántica", "o": ["Crear embeddings de los documentos", "Guardar los vectores", "Crear el embedding de la consulta", "Buscar los más cercanos", "Mostrar los textos"], "x": "Los dos primeros pasos se hacen una vez; los demás, en cada búsqueda." },
+        { "t": "teoria", "h": "Cuándo ganan las palabras", "p": ["Los embeddings pueden fallar con códigos, nombres propios o siglas: «error TS-999» se parece a cualquier otro error.", "Ahí funciona mejor la búsqueda por palabras clave, como **BM25**. Juntar ambas se llama **búsqueda híbrida**."], "clave": "Significado: embeddings. Términos exactos: palabras clave. Mejor juntos." },
+        { "t": "clasifica", "q": "¿Qué búsqueda encaja mejor?", "g": { "Semántica": ["Consejos para dormir mejor", "Algo como «me siento sin energía»"], "Por palabras": ["Pedido 88213-B", "Error TS-999"] }, "x": "Los identificadores exactos piden coincidencia exacta." },
+        { "t": "opcion", "q": "¿Qué combina la búsqueda híbrida?", "o": ["Embeddings y palabras clave", "Dos idiomas", "Imágenes y sonido", "Entrenamiento y prueba"], "x": "Aprovecha lo mejor de cada una." },
+        { "t": "teoria", "h": "Más que buscar", "p": ["Con embeddings también puedes **recomendar** (lo cercano a lo que te gustó), **agrupar** temas, detectar **duplicados** o encontrar cosas **fuera de lo normal**, que quedan lejos de todo."], "clave": "Muchas funciones «inteligentes» son vecinos cercanos en un espacio." },
+        { "t": "pares", "q": "Une la función con lo que hace con vectores", "p": [["Recomendar", "Buscar vecinos de lo que te gustó"], ["Detectar duplicados", "Encontrar pares casi idénticos"], ["Detectar anomalías", "Encontrar lo que está lejos de todo"]], "x": "Es la misma idea, la distancia, con tres usos." },
+        { "t": "vf", "q": "La búsqueda semántica puede encontrar un texto que no comparte ninguna palabra con tu consulta.", "r": true, "x": "Basta con que signifiquen algo parecido." }
+      ]
+    },
+    {
+      "id": "u06-l4", "titulo": "Bases vectoriales", "resumen": "Guardan millones de vectores y encuentran los más cercanos en milisegundos.",
+      "pasos": [
+        { "t": "teoria", "h": "Comparar con todos no escala", "p": ["Con 1.000 documentos puedes comparar uno por uno. Con 100 millones, cada búsqueda sería lentísima.", "Una **base de datos vectorial** guarda los vectores junto a sus textos y usa **índices** para buscar rápido."], "clave": "El índice evita comparar con todos." },
+        { "t": "teoria", "h": "Vecinos aproximados", "p": ["Los índices **ANN** (vecinos más cercanos aproximados) aceptan perder algún resultado a cambio de mucha velocidad.", "**HNSW** crea un grafo por niveles: arriba saltos largos, abajo pasos cortos, como ir por autopista y terminar por calles. **IVFFlat** reparte los vectores en grupos y busca solo en los más cercanos."], "fig": { "tabla": [["Índice", "Búsqueda", "Construcción", "Memoria"], ["HNSW", "Más rápida con buen recall", "Más lenta", "Más"], ["IVFFlat", "Algo peor", "Más rápida", "Menos"]] }, "clave": "ANN cambia un poco de exactitud por mucha velocidad." },
+        { "t": "opcion", "q": "¿Qué sacrifica un índice aproximado?", "o": ["Que siempre aparezcan todos los vecinos exactos", "Guardar el texto original de cada vector", "Poder añadir vectores nuevos más adelante", "Que se pueda filtrar por fecha o idioma"], "x": "Su recall suele ser alto, pero no perfecto." },
+        { "t": "pares", "q": "Une cada índice con su idea", "p": [["HNSW", "Grafo por niveles"], ["IVFFlat", "Grupos de vectores"], ["Búsqueda exacta", "Compara con todos"]], "x": "Con pocos datos, la exacta es perfecta y suficiente." },
+        { "t": "teoria", "h": "Un ejemplo con SQL", "p": ["No siempre necesitas una base especial. **pgvector** añade vectores a PostgreSQL. El operador `<=>` calcula la distancia coseno: cuanto **menor**, más parecido."], "fig": { "codigo": "SELECT titulo\nFROM articulos\nORDER BY embedding <=> '[0.1, 0.7, 0.2]'\nLIMIT 5;" }, "clave": "Distancia coseno = 1 − similitud coseno." },
+        { "t": "completa", "q": "Trae los 3 artículos más parecidos", "codigo": true, "f": "SELECT titulo FROM articulos\nORDER BY embedding ___ '[0.1, 0.7]'\n___ 3;", "r": ["<=>", "LIMIT"], "e": ["==", "WHERE"], "x": "Se ordena de menor a mayor distancia y se toman los primeros." },
+        { "t": "teoria", "h": "Metadatos", "p": ["Junto al vector se guardan datos como fecha, idioma o autor. Así puedes **filtrar**: «lo más parecido, pero solo de 2026 y en español».", "También sirven para seguridad: que cada persona busque solo en lo que tiene permiso de ver."], "clave": "Vector para el significado, metadatos para las condiciones." },
+        { "t": "opcion", "q": "Quieres resultados parecidos, pero solo de tu curso. ¿Qué usas?", "o": ["Un filtro por metadatos", "Un vector con más dimensiones", "Una temperatura más baja", "Otro tipo de índice"], "x": "El filtro limita dónde se busca." }
+      ]
+    }
+  ],
+  "jefe": {
+    "titulo": "Constelación de significados",
+    "preguntas": [
+      { "t": "opcion", "q": "¿Qué significa que dos embeddings estén cerca?", "o": ["Que su significado es parecido", "Que tienen las mismas letras", "Que miden lo mismo", "Que son del mismo autor"], "x": "La cercanía refleja significado, no ortografía." },
+      { "t": "opcion", "q": "Similitud coseno de 0 indica…", "o": ["Vectores perpendiculares, sin relación clara", "Vectores idénticos, mismo significado", "Vectores opuestos, sentido contrario", "Vectores de distinto tamaño"], "x": "El ángulo es de 90 grados." },
+      { "t": "vf", "q": "Si cambias de modelo de embeddings, debes volver a calcular los vectores guardados.", "r": true, "x": "Los mapas de dos modelos distintos no son compatibles." },
+      { "t": "opcion", "q": "Tu buscador semántico no encuentra «pieza QX-41». ¿Qué agregas?", "o": ["Búsqueda por palabras clave", "Vectores con más dimensiones", "Un umbral de parecido más alto", "Un índice HNSW más grande"], "x": "Los códigos exactos son el punto fuerte de BM25." },
+      { "t": "completa", "q": "Completa", "f": "HNSW es un índice ___ que organiza los vectores en un ___ por niveles.", "r": ["aproximado", "grafo"], "e": ["exacto", "texto"], "x": "Saltos largos arriba, pasos cortos abajo." },
+      { "t": "varias", "q": "¿Qué puedes hacer con embeddings?", "si": ["Recomendar canciones", "Agrupar opiniones por tema", "Detectar textos casi iguales"], "no": ["Garantizar que un texto es cierto", "Cargar el teléfono"], "x": "Miden parecido, no verdad." },
+      { "t": "opcion", "q": "Producto punto de [2, 0, 1] y [1, 5, 3]", "o": ["5", "11", "8", "2"], "x": "2×1 + 0×5 + 1×3 = 5." },
+      { "t": "vf", "q": "Con unos cientos de vectores, comparar con todos suele ser suficiente.", "r": true, "x": "Los índices valen la pena cuando la colección crece." }
+    ]
+  },
+  "fuentes": [
+    { "nombre": "Embeddings (Google)", "url": "https://developers.google.com/machine-learning/crash-course/embeddings?hl=es", "nota": "Por qué se usan y cómo se obtienen." },
+    { "nombre": "pgvector", "url": "https://github.com/pgvector/pgvector", "nota": "Vectores en PostgreSQL: operadores, HNSW e IVFFlat (en inglés)." },
+    { "nombre": "¿Qué es HNSW? (Elastic)", "url": "https://www.elastic.co/what-is/hnsw", "nota": "Explicación del índice por niveles (en inglés)." }
+  ]
+}

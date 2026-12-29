@@ -1,0 +1,75 @@
+{
+  "id": "u04", "titulo": "Modelos de lenguaje", "lema": "Tokens, atención y por qué un chat a veces inventa.", "color": "#FF7FBF", "motivo": "lenguaje",
+  "lecciones": [
+    {
+      "id": "u04-l1", "titulo": "Tokens", "resumen": "Los modelos no leen letras ni palabras: leen tokens.",
+      "pasos": [
+        { "t": "teoria", "h": "Texto en pedacitos", "p": ["Un **modelo de lenguaje grande** (LLM) no ve letras. Primero un **tokenizador** parte el texto en **tokens**: palabras enteras, trozos de palabra o signos.", "A cada token le toca un número. Esos números son lo que entra al modelo."], "fig": { "flujo": ["«robotización»", "robot · ización", "4821 · 977", "Modelo"] }, "clave": "Token no es igual a palabra. Una palabra rara puede ocupar varios." },
+        { "t": "vf", "q": "Cada palabra equivale siempre a un token.", "r": false, "x": "Las palabras comunes suelen ser un token; las largas o raras se parten en varios." },
+        { "t": "teoria", "h": "Cómo se decide dónde cortar", "p": ["Un método popular es **BPE** (Byte Pair Encoding). Empieza con caracteres sueltos y va uniendo el par que aparece más veces, una y otra vez, hasta llenar el vocabulario.", "Resultado: lo frecuente queda entero y lo raro se arma con piezas."], "fig": { "flujo": ["l·o·s", "lo·s", "los"] }, "clave": "BPE une los pares más frecuentes." },
+        { "t": "opcion", "q": "En BPE, ¿qué par de piezas se une primero?", "o": ["El que aparece más veces", "El más largo", "El primero del alfabeto", "Uno al azar"], "x": "La frecuencia manda: así el vocabulario aprovecha bien cada espacio." },
+        { "t": "teoria", "h": "Por qué te importa", "p": ["Las API suelen **cobrar por token** y los modelos tienen un límite de tokens que pueden atender a la vez.", "También explica rarezas: a un modelo le cuesta contar letras dentro de una palabra porque ve piezas, no letras."], "clave": "Menos tokens: menos costo y más espacio." },
+        { "t": "opcion", "q": "¿Por qué un LLM puede fallar al contar las «r» de una palabra?", "o": ["Ve tokens, no letras sueltas", "No conoce el alfabeto", "Las letras están prohibidas", "Solo entiende inglés"], "x": "La palabra le llega como una o varias piezas numeradas." },
+        { "t": "lab", "lab": "tokens", "q": "Juega con el tokenizador", "x": "¿Viste cómo las palabras comunes quedan enteras y las raras se parten? Eso hacen los tokenizadores reales, con vocabularios mucho más grandes." },
+        { "t": "orden", "q": "Ordena el camino del texto", "o": ["Escribes una frase", "El tokenizador la parte", "Cada token recibe un número", "El modelo procesa los números"], "x": "Al responder, el camino se hace al revés: de números a texto." }
+      ]
+    },
+    {
+      "id": "u04-l2", "titulo": "La próxima palabra", "resumen": "Un LLM predice el siguiente token, y la temperatura regula cuánto se arriesga.",
+      "pasos": [
+        { "t": "teoria", "h": "Un autocompletar gigantesco", "p": ["Un LLM hace una cosa: dado un texto, calcula la probabilidad de cada posible **siguiente token**. Elige uno, lo agrega y repite.", "Para hacerlo bien con textos de todo tipo tuvo que captar gramática, datos y estilos."], "fig": { "barras": [["azul", 0.62], ["gris", 0.21], ["despejado", 0.12], ["queso", 0.01]] }, "clave": "«El cielo está…»: token a token se arma toda la respuesta." },
+        { "t": "completa", "q": "Completa", "f": "Un LLM calcula la ___ de cada posible siguiente ___.", "r": ["probabilidad", "token"], "e": ["temperatura", "imagen"], "x": "Luego elige uno, lo agrega al texto y vuelve a empezar." },
+        { "t": "teoria", "h": "Temperatura", "p": ["La **temperatura** ajusta cuánto se arriesga al elegir.", "Baja: casi siempre toma lo más probable; respuestas estables. Alta: da más oportunidad a opciones raras; respuestas variadas, a veces absurdas."], "clave": "Datos y código: temperatura baja. Lluvia de ideas: más alta." },
+        { "t": "lab", "lab": "temperatura", "q": "Controla el riesgo del modelo", "x": "Al bajar la temperatura, la opción favorita se lleva casi toda la probabilidad." },
+        { "t": "clasifica", "q": "¿Qué temperatura conviene?", "g": { "Baja": ["Extraer fechas de una factura", "Clasificar mensajes de soporte"], "Alta": ["Inventar nombres para una banda", "Proponer finales para un cuento"] }, "x": "Si hay una respuesta correcta, baja. Si buscas variedad, sube." },
+        { "t": "teoria", "h": "Entrenado en etapas", "p": ["**Preentrenamiento**: el modelo lee enormes cantidades de texto y practica predecir el siguiente token.", "**Ajuste**: aprende a seguir instrucciones con ejemplos y con preferencias humanas. Por eso contesta tu pregunta en vez de solo continuar la frase."], "clave": "Primero aprende el idioma; después aprende a ser útil." },
+        { "t": "orden", "q": "Ordena cómo nace un asistente de chat", "o": ["Reunir mucho texto", "Preentrenar prediciendo tokens", "Ajustar con instrucciones", "Afinar con preferencias humanas"], "x": "Cada etapa usa menos datos y más seleccionados." },
+        { "t": "vf", "q": "Con la misma pregunta, un LLM puede dar respuestas distintas.", "r": true, "x": "Suele elegir entre opciones probables con algo de azar." }
+      ]
+    },
+    {
+      "id": "u04-l3", "titulo": "Atención", "resumen": "El transformer decide a qué palabras mirar para entender cada una.",
+      "pasos": [
+        { "t": "teoria", "h": "¿A quién se refiere «ella»?", "p": ["«Ana le prestó el dron a Lucía porque **ella** lo necesitaba». Para saber quién es «ella» hay que relacionar palabras lejanas.", "El mecanismo de **atención** hace eso: para cada token, calcula cuánto le importa cada uno de los demás."], "fig": { "barras": [["Lucía", 0.58], ["necesitaba", 0.22], ["Ana", 0.14], ["dron", 0.06]] }, "clave": "Atención = repartir la mirada según lo que importa." },
+        { "t": "opcion", "q": "En «El banco estaba lleno de peces», ¿qué palabra aclara qué significa «banco»?", "o": ["peces", "El", "estaba", "de"], "x": "La atención conecta «banco» con «peces» y descarta el banco del dinero." },
+        { "t": "teoria", "h": "Consulta, clave y valor", "p": ["Cada token genera tres vectores. La **consulta** (query): qué busco. La **clave** (key): qué ofrezco. El **valor** (value): la información que entrego.", "Se comparan consultas con claves; las que encajan aportan más de su valor."], "clave": "Como en una biblioteca: tu búsqueda, las fichas y los libros." },
+        { "t": "pares", "q": "Une cada vector con su papel", "p": [["Consulta", "Lo que este token busca"], ["Clave", "Lo que cada token ofrece"], ["Valor", "La información que se entrega"]], "x": "En inglés: query, key y value." },
+        { "t": "teoria", "h": "El transformer", "p": ["Presentado en 2017 en el artículo «Attention Is All You Need», apila muchas capas de atención y procesa todos los tokens **en paralelo**. Eso aprovecha muy bien las GPU.", "Como mira todo a la vez, hay que decirle el orden de las palabras: para eso se añade información de **posición**."], "clave": "Paralelo + atención = modelos mucho más grandes y rápidos de entrenar." },
+        { "t": "vf", "q": "Un transformer necesita información de posición para saber el orden de las palabras.", "r": true, "x": "Sin ella, «perro muerde hombre» y «hombre muerde perro» se verían iguales." },
+        { "t": "clasifica", "q": "¿Codificador o decodificador?", "g": { "Codificador (mira a ambos lados)": ["Clasificar el tono de una reseña", "Crear embeddings de un texto"], "Decodificador (mira solo lo anterior)": ["Escribir una historia", "Responder en un chat"] }, "x": "Los modelos tipo BERT son codificadores. Los chats usan sobre todo decodificadores: cada token solo ve los anteriores." },
+        { "t": "opcion", "q": "¿Qué ventaja tuvo el transformer sobre las redes recurrentes?", "o": ["Procesa los tokens en paralelo", "Lee el texto letra por letra", "Aprende sin ajustar ningún peso", "Entiende sin necesitar datos"], "x": "Las recurrentes leen paso a paso y aprovechan peor el hardware." }
+      ]
+    },
+    {
+      "id": "u04-l4", "titulo": "Contexto y errores", "resumen": "La ventana de contexto es su memoria de trabajo, y sonar convincente no es tener razón.",
+      "pasos": [
+        { "t": "teoria", "h": "Ventana de contexto", "p": ["Es la cantidad máxima de tokens que el modelo puede atender a la vez: instrucciones, conversación, documentos y su propia respuesta.", "Lo que queda fuera no existe para él. Y aunque quepa todo, con textos muy largos puede pasar por alto detalles."], "clave": "Contexto = memoria de trabajo, no memoria permanente." },
+        { "t": "vf", "q": "Por defecto, un LLM recuerda para siempre todo lo que hablaste con él.", "r": false, "x": "El modelo solo ve lo que está en su contexto. Si una app «recuerda», es porque guarda notas y las vuelve a incluir." },
+        { "t": "teoria", "h": "Alucinaciones", "p": ["Una **alucinación** es una respuesta falsa dicha con seguridad: un libro que no existe, una cita inventada.", "Pasa porque el modelo produce lo que suena **probable**, no lo que ha comprobado."], "fig": { "chat": [["tu", "¿Qué libro ganó el premio Órbita 2019?"], ["ia", "«La ciudad de vidrio», de M. Alcázar. (Suena real, pero nada de esto existe.)"]] }, "clave": "Buena redacción no es prueba de verdad." },
+        { "t": "varias", "q": "¿Qué reduce el riesgo de alucinaciones?", "si": ["Darle los documentos en el contexto", "Permitirle decir «no lo sé»", "Verificar las fuentes"], "no": ["Subir la temperatura al máximo", "Pedirle que suene muy seguro"], "x": "Ninguna lo elimina por completo: verificar sigue siendo tu trabajo." },
+        { "t": "opcion", "q": "Un chat te da una cita perfecta para tu tarea. ¿Qué haces primero?", "o": ["Buscar la fuente original", "Copiarla: suena bien", "Preguntarle si está seguro y confiar", "Cambiarle dos palabras"], "x": "Preguntar «¿estás seguro?» no verifica nada: puede reafirmarse en el error." },
+        { "t": "teoria", "h": "Fecha de corte", "p": ["El entrenamiento termina en una fecha. De lo que pasó después el modelo no sabe nada, salvo que se lo des en el contexto o tenga una herramienta de búsqueda.", "Dos soluciones que construirás pronto: **RAG** y **herramientas**."], "clave": "Para lo reciente o privado, dale la información." },
+        { "t": "clasifica", "q": "¿Puede responder solo o necesita datos externos?", "g": { "Le basta lo aprendido": ["Explicar qué es la fotosíntesis", "Corregir la gramática de un párrafo"], "Necesita datos externos": ["El resultado del partido de anoche", "Las notas de tu curso"] }, "x": "Lo reciente y lo privado no están en sus parámetros." },
+        { "t": "completa", "q": "Completa", "f": "Una respuesta falsa pero convincente es una ___. Lo que el modelo ve al responder es su ___.", "r": ["alucinación", "contexto"], "e": ["temperatura", "etiqueta"], "x": "Dos conceptos que explican la mayoría de los fallos de un chat." }
+      ]
+    }
+  ],
+  "jefe": {
+    "titulo": "La máquina de palabras",
+    "preguntas": [
+      { "t": "opcion", "q": "¿Qué entra realmente a un LLM?", "o": ["Números que representan tokens", "Imágenes de las letras", "Frases completas guardadas", "Sonidos"], "x": "El tokenizador convierte texto en identificadores." },
+      { "t": "vf", "q": "Una temperatura baja garantiza que la respuesta sea verdadera.", "r": false, "x": "La hace más estable, pero puede repetir el mismo error con total constancia." },
+      { "t": "opcion", "q": "¿Para qué sirve la atención?", "o": ["Pesar qué tokens importan para cada token", "Decidir en qué idioma va a responder", "Guardar la conversación para mañana", "Partir las palabras largas en trozos"], "x": "Relaciona palabras aunque estén lejos." },
+      { "t": "opcion", "q": "Tu documento supera la ventana de contexto. ¿Qué opción tiene más sentido?", "o": ["Enviar solo las partes relevantes", "Bajar la temperatura al mínimo", "Escribir la pregunta en mayúsculas", "Repetir la pregunta varias veces"], "x": "Esa es justo la idea de RAG." },
+      { "t": "varias", "q": "¿Qué ocupa espacio en la ventana de contexto?", "si": ["Las instrucciones", "Los mensajes anteriores", "La respuesta que genera"], "no": ["Los datos con que se entrenó", "Tu conexión a internet"], "x": "Los datos de entrenamiento influyen en los parámetros, no ocupan contexto." },
+      { "t": "pares", "q": "Une", "p": [["Token", "Pieza de texto con número"], ["Temperatura", "Cuánto riesgo al elegir"], ["Alucinación", "Falso, pero convincente"], ["Fecha de corte", "Hasta dónde llega lo aprendido"]], "x": "El vocabulario básico para hablar de LLM." },
+      { "t": "opcion", "q": "BPE convierte palabras raras en…", "o": ["Varias piezas más comunes", "Un único token nuevo", "Un error de lectura", "Su palabra más parecida"], "x": "Así puede representar cualquier texto con un vocabulario limitado." },
+      { "t": "vf", "q": "El preentrenamiento consiste sobre todo en predecir el siguiente token.", "r": true, "x": "Con esa tarea simple, repetida a gran escala, surge casi todo lo demás." }
+    ]
+  },
+  "fuentes": [
+    { "nombre": "Curso de LLM de Hugging Face", "url": "https://huggingface.co/learn/llm-course/es/chapter1/1", "nota": "Transformers explicados y con código, en español." },
+    { "nombre": "Resumen de tokenizadores (Hugging Face)", "url": "https://huggingface.co/docs/transformers/tokenizer_summary", "nota": "BPE, WordPiece y Unigram comparados (en inglés)." },
+    { "nombre": "Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762", "nota": "El artículo de 2017 que presentó el transformer." }
+  ]
+}

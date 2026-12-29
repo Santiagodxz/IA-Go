@@ -1,0 +1,75 @@
+{
+  "id": "u11", "titulo": "Imagen, voz y video", "lema": "Cómo crea la IA lo que ves y escuchas.", "color": "#B6EB5C", "motivo": "generativa",
+  "lecciones": [
+    {
+      "id": "u11-l1", "titulo": "Del ruido a la imagen", "resumen": "Los modelos de difusión aprenden a quitar ruido hasta que aparece una imagen.",
+      "pasos": [
+        { "t": "teoria", "h": "Ensuciar para aprender a limpiar", "p": ["Un **modelo de difusión** se entrena así: se toma una imagen, se le agrega **ruido** en distinta cantidad y se le pide al modelo que lo prediga.", "Tras millones de intentos, sabe limpiar. Para crear, empieza con **ruido puro** y limpia paso a paso."], "fig": { "flujo": ["Ruido puro", "Manchas", "Formas", "Imagen"] }, "clave": "Crear es quitar ruido muchas veces." },
+        { "t": "orden", "q": "Ordena cómo se genera una imagen", "o": ["Empezar con ruido al azar", "Predecir el ruido", "Restar una parte", "Repetir muchas veces", "Obtener la imagen final"], "x": "Cada paso corrige un poco, así los errores tempranos se pueden arreglar después." },
+        { "t": "lab", "lab": "difusion", "q": "Limpia el ruido y adivina", "x": "Las formas grandes aparecen antes que los detalles. En los modelos reales ocurre algo parecido." },
+        { "t": "vf", "q": "Un modelo de difusión busca en internet una foto parecida y la copia.", "r": false, "x": "Genera desde ruido con lo que aprendió. Aun así, puede llegar a reproducir de memoria imágenes que vio muchas veces al entrenar." },
+        { "t": "teoria", "h": "Guiado por texto", "p": ["¿Cómo sabe qué dibujar? Tu texto se convierte en **embeddings** y en cada paso de limpieza el modelo los usa como guía.", "La **guía** (guidance) regula cuánto obedece: baja, más libre; muy alta, imágenes rígidas o saturadas."], "clave": "El texto es la brújula de cada paso." },
+        { "t": "opcion", "q": "La imagen no se parece a lo que pediste. ¿Qué ajustarías?", "o": ["Detallar el prompt o subir un poco la guía", "Bajar la guía a cero y usar menos pasos", "Cambiar la semilla y borrar el prompt", "Reducir el tamaño del espacio latente"], "x": "Más detalle y algo más de guía acercan el resultado a tu idea." },
+        { "t": "teoria", "h": "Trabajar en pequeño", "p": ["Limpiar millones de píxeles es lento. La **difusión latente** comprime la imagen a una versión pequeña, el **espacio latente**, trabaja ahí y la expande al final.", "La **semilla** (seed) fija el ruido inicial: con la misma semilla y los mismos ajustes puedes repetir un resultado."], "clave": "Misma semilla y mismos ajustes, casi la misma imagen." },
+        { "t": "pares", "q": "Une", "p": [["Semilla", "Ruido inicial"], ["Guía", "Cuánto obedece al texto"], ["Pasos", "Cuántas veces limpia"], ["Espacio latente", "Versión comprimida de la imagen"]], "x": "Son los controles que verás en casi cualquier generador." }
+      ]
+    },
+    {
+      "id": "u11-l2", "titulo": "Prompts visuales", "resumen": "Sujeto, acción, estilo, luz y encuadre para pedir imágenes con intención.",
+      "pasos": [
+        { "t": "teoria", "h": "Piensa como quien dirige cine", "p": ["Un buen prompt visual describe: **sujeto** y acción, **lugar**, **estilo**, **luz** y **encuadre**."], "fig": { "codigo": "Una mecánica repara un robot pequeño en un taller,\nilustración de cómic, luz cálida de atardecer,\nplano medio, vista ligeramente desde abajo" }, "clave": "Describe la escena, no solo el objeto." },
+        { "t": "opcion", "q": "¿Cuál da más control?", "o": ["Zorro leyendo en un tren nocturno, acuarela, luz tenue, primer plano", "Un zorro precioso, muy detallado, increíble, la mejor calidad posible", "Una imagen espectacular en la que aparezca un zorro que llame la atención", "Un zorro en algún sitio interesante, con un estilo que quede bien"], "x": "Sujeto, acción, lugar, estilo, luz y encuadre." },
+        { "t": "pares", "q": "Une cada parte con su ejemplo", "p": [["Estilo", "Acuarela"], ["Luz", "Contraluz al amanecer"], ["Encuadre", "Plano general desde arriba"], ["Acción", "Saltando un charco"]], "x": "Cambia una sola parte y compara: aprenderás qué hace cada una." },
+        { "t": "teoria", "h": "Más que texto", "p": ["También puedes dar una **imagen de referencia**, pintar una zona para cambiar solo eso (**inpainting**) o ampliar los bordes (**outpainting**)."], "clave": "Inpainting: dentro. Outpainting: hacia afuera." },
+        { "t": "clasifica", "q": "¿Inpainting u outpainting?", "g": { "Inpainting": ["Quitar una mancha de la camisa", "Cambiar solo el sombrero"], "Outpainting": ["Convertir una foto vertical en horizontal", "Mostrar más cielo alrededor"] }, "x": "Uno edita una zona; el otro extiende el lienzo." },
+        { "t": "teoria", "h": "Errores típicos", "p": ["Manos raras, texto ilegible, reflejos imposibles o sombras que no coinciden. Los modelos mejoran rápido, pero aún aparecen.", "Mirar esos detalles ayuda, aunque **no basta** para saber si una imagen es falsa."], "clave": "Que se vea real no prueba que lo sea." },
+        { "t": "vf", "q": "Si las manos se ven perfectas, la foto es real.", "r": false, "x": "Muchos modelos ya las dibujan bien. Comprueba la fuente y el contexto." },
+        { "t": "opcion", "q": "Quieres 4 viñetas con el mismo personaje. ¿Qué ayuda más?", "o": ["Usar una imagen de referencia y repetir su descripción", "Usar una semilla y un estilo distintos cada vez", "Describir al personaje solo en la primera viñeta", "Escribir prompts más cortos en cada viñeta"], "x": "La consistencia se logra repitiendo referencias." }
+      ]
+    },
+    {
+      "id": "u11-l3", "titulo": "Voz, música y video", "resumen": "Transcribir, hablar, componer y animar, cada uno con sus propios retos.",
+      "pasos": [
+        { "t": "teoria", "h": "Sonido en números", "p": ["El sonido es una onda. Se mide miles de veces por segundo y a menudo se transforma en un **espectrograma**, una imagen que muestra qué frecuencias suenan en cada momento.", "Así se le pueden aplicar ideas de visión y de lenguaje."], "clave": "Un espectrograma es una foto del sonido." },
+        { "t": "clasifica", "q": "¿Voz a texto o texto a voz?", "g": { "Voz a texto (STT)": ["Subtitular un video", "Dictar un mensaje"], "Texto a voz (TTS)": ["Leer un libro en voz alta", "Dar voz a un asistente"] }, "x": "STT escucha y escribe. TTS lee y habla." },
+        { "t": "orden", "q": "Ordena un asistente de voz por etapas", "o": ["Grabar la voz", "Pasar voz a texto", "El LLM prepara la respuesta", "Pasar texto a voz"], "x": "También hay modelos que trabajan directamente con audio y responden más rápido." },
+        { "t": "teoria", "h": "Clonar voces", "p": ["Con pocos segundos de audio ya se puede imitar una voz. Sirve para devolverle la voz a quien la perdió, y también para **estafas**: «mamá, tuve un accidente, envía dinero».", "Regla básica: solo clones voces con **permiso** de su dueño."], "clave": "Acuerda con tu familia una palabra clave para emergencias." },
+        { "t": "opcion", "q": "Recibes un audio de tu primo pidiendo dinero urgente. ¿Qué haces?", "o": ["Llamarlo a su número de siempre", "Enviar el dinero", "Reenviar el audio a todos", "Responder con tus datos"], "x": "Verifica por otro canal. La prisa es parte del engaño." },
+        { "t": "teoria", "h": "Video: el reto del tiempo", "p": ["Un video son muchas imágenes que deben ser **coherentes entre sí**: la misma cara, el mismo objeto, una física creíble. A eso se le llama **consistencia temporal**.", "Por eso generar video pide mucho más cálculo que una imagen."], "clave": "Lo difícil no es cada cuadro, sino que encajen." },
+        { "t": "opcion", "q": "En un video generado, una taza cambia de color al girar la cámara. ¿Qué falló?", "o": ["La consistencia temporal", "La resolución de la imagen", "La voz del personaje", "El tamaño del archivo"], "x": "El modelo no mantuvo el objeto igual entre cuadros." },
+        { "t": "vf", "q": "Un espectrograma permite tratar el sonido como si fuera una imagen.", "r": true, "x": "Muestra el tiempo en un eje y las frecuencias en el otro." }
+      ]
+    },
+    {
+      "id": "u11-l4", "titulo": "IA multimodal", "resumen": "Modelos que combinan texto, imagen y sonido en una misma conversación.",
+      "pasos": [
+        { "t": "teoria", "h": "Varios sentidos", "p": ["Un modelo **multimodal** trabaja con más de un tipo de dato: le muestras una foto y le preguntas sobre ella.", "Por dentro, la imagen se divide en **parches** que se convierten en vectores, parecido a los tokens del texto."], "clave": "Para el modelo, una foto también es una secuencia de vectores." },
+        { "t": "completa", "q": "Completa", "f": "Un modelo ___ combina tipos de datos. La imagen se divide en ___.", "r": ["multimodal", "parches"], "e": ["binario", "épocas"], "x": "Esa idea viene de los Vision Transformers." },
+        { "t": "teoria", "h": "Un espacio compartido", "p": ["Modelos como **CLIP** aprendieron con millones de pares de imagen y descripción a colocar ambas en el **mismo espacio** de embeddings.", "La foto de un perro y la frase «un perro» quedan cerca. Así puedes buscar fotos escribiendo."], "clave": "Mismo mapa para textos e imágenes." },
+        { "t": "opcion", "q": "¿Qué permite un espacio compartido de texto e imagen?", "o": ["Buscar fotos con palabras", "Cargar más rápido la batería", "Imprimir en 3D", "Evitar toda alucinación"], "x": "Se compara el embedding de tu frase con los de las fotos." },
+        { "t": "clasifica", "q": "¿Qué entra y qué sale?", "g": { "Imagen → texto": ["Describir una foto a una persona ciega", "Leer los datos de una factura escaneada"], "Texto → imagen": ["Ilustrar un cuento", "Diseñar un afiche"] }, "x": "La misma tecnología sirve en los dos sentidos." },
+        { "t": "teoria", "h": "Límites", "p": ["Pueden fallar al contar objetos, leer letra pequeña, ubicar cosas en el espacio o interpretar gráficas complejas. Y también alucinan: describen con seguridad algo que no está."], "clave": "Verifica números y detalles, igual que con el texto." },
+        { "t": "vf", "q": "Un modelo multimodal nunca se equivoca al leer una gráfica.", "r": false, "x": "Confunde valores y ejes con cierta frecuencia. Si hay datos originales, dáselos en texto." },
+        { "t": "varias", "q": "¿Qué usos son accesibles y responsables?", "si": ["Generar subtítulos", "Describir imágenes a quien no puede verlas", "Traducir un letrero"], "no": ["Suplantar la voz de un compañero", "Crear fotos falsas de alguien"], "x": "La tecnología es la misma; cambia para qué se usa." }
+      ]
+    }
+  ],
+  "jefe": {
+    "titulo": "Fábrica de mundos",
+    "preguntas": [
+      { "t": "opcion", "q": "¿Con qué empieza un modelo de difusión al crear una imagen?", "o": ["Ruido al azar", "Una foto de internet", "Un lienzo negro obligatorio", "Un espectrograma"], "x": "Después lo limpia paso a paso." },
+      { "t": "opcion", "q": "Quieres repetir una imagen y cambiar solo un detalle del prompt. ¿Qué mantienes fijo?", "o": ["La semilla", "El idioma del teclado", "La hora", "El tokenizador"], "x": "Fija el ruido inicial, así la composición cambia menos." },
+      { "t": "vf", "q": "La difusión latente trabaja sobre una versión comprimida de la imagen.", "r": true, "x": "Por eso es mucho más rápida." },
+      { "t": "pares", "q": "Une", "p": [["STT", "De voz a texto"], ["TTS", "De texto a voz"], ["CLIP", "Une imágenes y textos en un espacio"], ["Inpainting", "Editar una zona"]], "x": "Cuatro piezas de la IA multimedia." },
+      { "t": "opcion", "q": "¿Qué hace difícil generar video?", "o": ["Mantener la coherencia entre cuadros", "Que los modelos no distinguen colores", "Que no se puede describir con texto", "Que cada cuadro se dibuja a mano"], "x": "Cada cuadro debe encajar con los demás." },
+      { "t": "varias", "q": "¿Qué debe incluir un buen prompt visual?", "si": ["Sujeto y acción", "Luz", "Encuadre"], "no": ["Tu contraseña", "«Hazlo genial» y nada más"], "x": "Describe la escena como quien dirige una película." },
+      { "t": "opcion", "q": "¿Cómo compruebas si una foto viral es real?", "o": ["Buscar su origen y otras fuentes", "Mirar solo las manos", "Contar los likes", "Preguntar a quien la compartió"], "x": "Las pistas visuales ayudan, pero la fuente decide." },
+      { "t": "vf", "q": "Puedes clonar la voz de alguien sin permiso si es una broma.", "r": false, "x": "Sin consentimiento puede causar daño y, en muchos lugares, problemas legales." }
+    ]
+  },
+  "fuentes": [
+    { "nombre": "Curso de difusión (Hugging Face)", "url": "https://huggingface.co/learn/diffusion-course/unit1/1", "nota": "Teoría y práctica de modelos de difusión (en inglés)." },
+    { "nombre": "¿Qué son los modelos de difusión? (IBM)", "url": "https://www.ibm.com/think/topics/diffusion-models", "nota": "Explicación conceptual (en inglés)." },
+    { "nombre": "CLIP", "url": "https://arxiv.org/abs/2103.00020", "nota": "El artículo que unió imágenes y texto en un espacio." }
+  ]
+}

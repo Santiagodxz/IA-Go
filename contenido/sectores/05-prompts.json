@@ -1,0 +1,75 @@
+{
+  "id": "u05", "titulo": "Hablar con la IA", "lema": "Escribe instrucciones que dan buenos resultados.", "color": "#D884FF", "motivo": "prompts",
+  "lecciones": [
+    {
+      "id": "u05-l1", "titulo": "Pedir con claridad", "resumen": "Contexto, tarea, formato y límites: las cuatro piezas de un buen prompt.",
+      "pasos": [
+        { "t": "teoria", "h": "Un compañero nuevo y brillante", "p": ["Un **prompt** es todo lo que le envías al modelo. Imagina que se lo explicas a alguien muy capaz que acaba de llegar: no conoce tu curso, tu proyecto ni tus gustos.", "Si esa persona se confundiría con tu mensaje, el modelo también."], "clave": "Lo que no escribes, el modelo lo adivina." },
+        { "t": "opcion", "q": "¿Cuál es el mejor prompt?", "o": ["Resume este texto en 3 viñetas para alguien de 12 años", "Resume este texto lo mejor que puedas, por favor", "Haz algo genial con este texto, sorpréndeme mucho", "Este es el texto de clase. Ya sabes lo que necesito"], "x": "Dice la tarea, el formato y para quién es." },
+        { "t": "teoria", "h": "Las cuatro piezas", "p": ["**Contexto**: para quién y para qué. **Tarea**: qué hacer exactamente. **Formato**: cómo quieres la respuesta. **Límites**: qué evitar o respetar."], "fig": { "codigo": "Contexto: preparo una exposición para mi clase de biología.\nTarea: explica cómo respiran los peces.\nFormato: 5 frases cortas, una por diapositiva.\nLímites: sin términos que no hayas definido." }, "clave": "No siempre hacen falta las cuatro, pero si algo sale mal, revisa cuál falta." },
+        { "t": "pares", "q": "Une cada pieza con su ejemplo", "p": [["Contexto", "Es para mi equipo de fútbol juvenil"], ["Tarea", "Crea un plan de entrenamiento"], ["Formato", "En una tabla por días"], ["Límites", "Sin equipamiento de gimnasio"]], "x": "Juntas forman un prompt completo." },
+        { "t": "lab", "lab": "prompt", "q": "Construye un buen prompt pieza por pieza", "x": "Cada pieza arregla un problema distinto de la respuesta." },
+        { "t": "teoria", "h": "Di qué hacer, no solo qué evitar", "p": ["«No escribas tan formal» deja mil caminos abiertos. «Escribe como si se lo contaras a un amigo» señala uno.", "Explicar el **porqué** también ayuda: «evita tablas, porque lo leeré en voz alta»."], "clave": "Una instrucción positiva y con motivo se sigue mejor." },
+        { "t": "opcion", "q": "¿Qué versión guía mejor?", "o": ["Usa frases de menos de 15 palabras", "Evita que el texto quede aburrido", "No lo hagas demasiado largo", "Trata de que no quede mal escrito"], "x": "Es concreta y se puede comprobar." },
+        { "t": "vf", "q": "Un prompt más largo siempre es mejor.", "r": false, "x": "Importa que sea claro. El relleno distrae y gasta tokens." }
+      ]
+    },
+    {
+      "id": "u05-l2", "titulo": "Mostrar ejemplos", "resumen": "Con few-shot enseñas el patrón en el mismo prompt, sin entrenar nada.",
+      "pasos": [
+        { "t": "teoria", "h": "Zero-shot y few-shot", "p": ["**Zero-shot**: pides la tarea sin ejemplos. **Few-shot**: incluyes unos pocos ejemplos resueltos y el modelo sigue el patrón.", "Es útil cuando el formato o el tono son difíciles de describir."], "fig": { "codigo": "Mensaje: «Llegó tarde y frío» -> queja\nMensaje: «¿Abren los lunes?» -> pregunta\nMensaje: «¡Volveré seguro!» -> elogio\nMensaje: «Me cobraron doble» ->" }, "clave": "Un buen ejemplo vale más que un párrafo de explicación." },
+        { "t": "opcion", "q": "Según los ejemplos anteriores, ¿qué debería responder al último mensaje?", "o": ["queja", "pregunta", "elogio", "Me cobraron doble"], "x": "Siguió el patrón sin que nadie definiera las categorías." },
+        { "t": "vf", "q": "Los ejemplos de un prompt few-shot cambian los parámetros del modelo.", "r": false, "x": "Solo están en el contexto. En la próxima conversación hay que volver a ponerlos." },
+        { "t": "teoria", "h": "Elegir buenos ejemplos", "p": ["Que sean **variados** (cubre los casos raros), **coherentes** (mismo formato en todos) y **parecidos** a lo que vendrá.", "Si todos tus ejemplos son quejas, el modelo verá quejas en todas partes."], "clave": "Los ejemplos enseñan también lo que no querías enseñar." },
+        { "t": "varias", "q": "¿Qué hace buenos a los ejemplos?", "si": ["Cubren casos distintos", "Usan siempre el mismo formato"], "no": ["Son todos casi idénticos", "Contienen errores a propósito sin avisar"], "x": "Variedad en el contenido, constancia en la forma." },
+        { "t": "teoria", "h": "Separar las partes", "p": ["Cuando mezclas instrucciones, ejemplos y datos, marca cada bloque. Las etiquetas tipo XML o los títulos funcionan bien."], "fig": { "codigo": "<instrucciones>Traduce al inglés.</instrucciones>\n<texto>Nos vemos en la plaza.</texto>" }, "clave": "Delimitar evita que el modelo confunda los datos con órdenes." },
+        { "t": "completa", "q": "Completa", "f": "Pedir sin ejemplos es ___; con unos pocos ejemplos es ___.", "r": ["zero-shot", "few-shot"], "e": ["fine-tuning", "one-hot"], "x": "Si zero-shot no basta, prueba con 2 a 5 ejemplos." },
+        { "t": "opcion", "q": "¿Para qué sirve poner el texto entre etiquetas como `<texto>`?", "o": ["Distinguir los datos de las instrucciones", "Hacer que el modelo ignore ese texto", "Traducir ese texto automáticamente", "Evitar que ese texto gaste tokens"], "x": "La estructura reduce malentendidos." }
+      ]
+    },
+    {
+      "id": "u05-l3", "titulo": "Pensar por pasos", "resumen": "Razonar antes de responder y dividir la tarea mejora los problemas difíciles.",
+      "pasos": [
+        { "t": "teoria", "h": "Cadena de razonamiento", "p": ["En problemas con varios pasos, pedir que **razone antes de responder** suele mejorar el resultado. Se conoce como **chain of thought**.", "Tiene sentido: el modelo escribe token a token, y los pasos intermedios le sirven de borrador."], "fig": { "chat": [["tu", "Tengo 3 cajas con 4 robots y regalo 5. ¿Cuántos quedan? Piensa paso a paso."], ["ia", "3 × 4 = 12 robots. 12 − 5 = 7. Quedan 7."]] }, "clave": "Primero el borrador, después la respuesta." },
+        { "t": "clasifica", "q": "¿Dónde ayuda más razonar paso a paso?", "g": { "Ayuda mucho": ["Un problema de lógica con 5 condiciones", "Encontrar un error en un código"], "Casi no hace falta": ["Traducir «hola»", "Pasar un texto a mayúsculas"] }, "x": "Razonar cuesta tiempo y tokens: úsalo cuando el problema lo pide." },
+        { "t": "teoria", "h": "Modelos que razonan", "p": ["Muchos modelos recientes ya razonan por su cuenta antes de contestar. Con ellos suele funcionar mejor explicar bien el objetivo que dictar cada paso.", "Ojo: el razonamiento que muestran es útil, pero no siempre refleja con exactitud cómo llegaron a la respuesta."], "clave": "Da el objetivo y los criterios; deja que elija el camino." },
+        { "t": "vf", "q": "Si el razonamiento se ve ordenado, la respuesta seguro es correcta.", "r": false, "x": "Puede haber un paso falso muy bien escrito. Comprueba los puntos clave." },
+        { "t": "teoria", "h": "Encadenar prompts", "p": ["Una tarea grande sale mejor dividida. Cada prompt hace una parte y pasa su resultado al siguiente."], "fig": { "flujo": ["Extraer ideas", "Ordenarlas", "Escribir borrador", "Revisar"] }, "clave": "Si algo falla, sabes en qué eslabón." },
+        { "t": "orden", "q": "Ordena una cadena para crear un pódcast escolar", "o": ["Investigar y anotar datos", "Elegir los 3 más interesantes", "Escribir el guion", "Revisar que los datos sean correctos"], "x": "Cada paso recibe algo más pulido que el anterior." },
+        { "t": "opcion", "q": "¿Cuál es una ventaja de encadenar prompts?", "o": ["Puedes revisar cada resultado intermedio", "Ya no hace falta verificar el resultado", "Siempre se gastan menos tokens en total", "El modelo aprende de forma permanente"], "x": "Suele costar más llamadas, pero ganas control." },
+        { "t": "opcion", "q": "La respuesta casi está bien, pero el tono falla. ¿Qué haces?", "o": ["Indicar qué cambiar y dar un ejemplo del tono", "Repetir el mismo prompt en mayúsculas", "Empezar otra carrera", "Pedir «hazlo mejor»"], "x": "Escribir prompts es iterar: observa, ajusta una cosa y prueba." }
+      ]
+    },
+    {
+      "id": "u05-l4", "titulo": "Respuestas útiles", "resumen": "Formatos estructurados, prompts de sistema y pruebas para apps de verdad.",
+      "pasos": [
+        { "t": "teoria", "h": "Salida estructurada", "p": ["Si un programa va a leer la respuesta, pide un formato fijo como **JSON**. Muchas API permiten entregar un **esquema** para que la salida lo respete."], "fig": { "codigo": "{\n  \"nombre\": \"Lía\",\n  \"fecha\": \"2026-05-14\",\n  \"urgente\": true\n}" }, "clave": "Texto para personas, JSON para programas." },
+        { "t": "opcion", "q": "Tu app debe guardar nombre y fecha de cada mensaje. ¿Qué salida pides?", "o": ["JSON con esos dos campos", "Un párrafo libre y amable", "Una lista con viñetas", "Un resumen de una frase"], "x": "Un formato fijo se puede leer con código sin adivinar." },
+        { "t": "completa", "q": "Completa el JSON", "codigo": true, "f": "{ ___: \"Marte\", \"lunas\": ___ }", "r": ["\"planeta\"", "2"], "e": ["planeta =", "dos lunas"], "x": "En JSON las claves van entre comillas dobles y los números van sin ellas." },
+        { "t": "teoria", "h": "Prompt de sistema", "p": ["Al crear una app separas dos cosas. El **prompt de sistema** fija el papel, las reglas y el tono. El **mensaje del usuario** trae la pregunta concreta."], "fig": { "codigo": "Sistema: Eres tutor de física. Da pistas antes que soluciones.\nUsuario: No entiendo la gravedad." }, "clave": "El sistema define cómo se comporta en todas las conversaciones." },
+        { "t": "clasifica", "q": "¿Va en el sistema o en el mensaje del usuario?", "g": { "Sistema": ["Responde siempre en español sencillo", "No des diagnósticos médicos"], "Usuario": ["¿Por qué el cielo es azul?", "Revisa este párrafo"] }, "x": "Reglas permanentes arriba; peticiones concretas abajo." },
+        { "t": "teoria", "h": "Probar como en ciencia", "p": ["Un prompt que funcionó una vez puede fallar mañana. Prepara un conjunto de **casos de prueba** con la respuesta esperada, incluye casos raros y mide cada cambio.", "A este proceso se le llama **evaluación** (evals)."], "clave": "Cambia una cosa, vuelve a medir y quédate con lo que mejora." },
+        { "t": "orden", "q": "Ordena el ciclo para mejorar un prompt", "o": ["Definir qué es una buena respuesta", "Reunir casos de prueba", "Probar el prompt", "Ajustar una cosa", "Volver a medir"], "x": "Sin el primer paso no sabrías si mejoraste." },
+        { "t": "vf", "q": "Es seguro poner claves secretas en el prompt de sistema porque el usuario no lo ve.", "r": false, "x": "Con insistencia se puede extraer. Los secretos van en el servidor, nunca en el prompt." }
+      ]
+    }
+  ],
+  "jefe": {
+    "titulo": "El idioma de las máquinas",
+    "preguntas": [
+      { "t": "opcion", "q": "¿Qué le falta a «Escribe un correo»?", "o": ["Para quién, sobre qué y con qué tono", "Un saludo más amable para el modelo", "Signos de exclamación que den energía", "Nada: el modelo ya conoce los detalles"], "x": "Sin contexto, el modelo tendrá que inventarlo." },
+      { "t": "opcion", "q": "Quieres que clasifique con tus propias categorías raras. ¿Qué técnica pruebas primero?", "o": ["Few-shot", "Entrenar un modelo desde cero", "Subir la temperatura", "Pedirlo por favor tres veces"], "x": "Unos ejemplos en el prompt suelen bastar y no cuestan entrenamiento." },
+      { "t": "vf", "q": "Conviene incluir casos raros entre los ejemplos de prueba.", "r": true, "x": "Ahí es donde un prompt suele romperse." },
+      { "t": "varias", "q": "¿Qué mejora un prompt?", "si": ["Decir el formato esperado", "Explicar el motivo de una regla", "Separar datos e instrucciones"], "no": ["Añadir relleno", "Ocultar lo que quieres"], "x": "Claridad, motivo y estructura." },
+      { "t": "opcion", "q": "¿Qué describe mejor chain of thought?", "o": ["Razonar por pasos antes de responder", "Conectar varios modelos en una red", "Repetir la misma pregunta varias veces", "Dar ejemplos ya resueltos en el prompt"], "x": "Los pasos intermedios sirven de borrador." },
+      { "t": "pares", "q": "Une", "p": [["Zero-shot", "Sin ejemplos"], ["Few-shot", "Con unos pocos ejemplos"], ["Prompt de sistema", "Reglas permanentes"], ["Evals", "Casos para medir calidad"]], "x": "Cuatro términos que verás en cualquier documentación." },
+      { "t": "opcion", "q": "¿Cuál es la mejor instrucción?", "o": ["Responde en una tabla con columnas Día y Tarea", "Intenta que la respuesta no quede desordenada", "Responde de una forma bonita y profesional", "Hazlo como siempre, pero un poco mejor"], "x": "Es positiva, concreta y comprobable." },
+      { "t": "vf", "q": "Dividir una tarea compleja en varios prompts ayuda a localizar errores.", "r": true, "x": "Puedes revisar cada resultado intermedio." }
+    ]
+  },
+  "fuentes": [
+    { "nombre": "Guía de ingeniería de prompts (Anthropic)", "url": "https://platform.claude.com/docs/es/build-with-claude/prompt-engineering/overview", "nota": "Claridad, ejemplos, etiquetas XML y razonamiento." },
+    { "nombre": "Prompting Guide", "url": "https://www.promptingguide.ai/es", "nota": "Catálogo de técnicas, disponible en español." },
+    { "nombre": "Chain-of-Thought Prompting", "url": "https://arxiv.org/abs/2201.11903", "nota": "El artículo que popularizó razonar por pasos." }
+  ]
+}

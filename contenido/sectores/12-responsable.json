@@ -1,0 +1,75 @@
+{
+  "id": "u12", "titulo": "IA responsable", "lema": "Sesgos, privacidad, leyes y tu papel en todo esto.", "color": "#F2E55C", "motivo": "etica",
+  "lecciones": [
+    {
+      "id": "u12-l1", "titulo": "Sesgos", "resumen": "Un modelo aprende también las injusticias de sus datos.",
+      "pasos": [
+        { "t": "teoria", "h": "Aprender lo que no se quería", "p": ["Un **sesgo** es un error sistemático que perjudica a ciertos grupos. No hace falta mala intención: basta con datos que reflejan un mundo desigual.", "Si una empresa contrató casi solo hombres durante años y entrenas con ese historial, el modelo aprenderá a preferirlos."], "clave": "El pasado en los datos se convierte en regla para el futuro." },
+        { "t": "pares", "q": "Une el origen del sesgo con su ejemplo", "p": [["Datos poco variados", "Casi todas las fotos son de un mismo tono de piel"], ["Historia injusta", "Contrataciones pasadas con discriminación"], ["Etiquetas subjetivas", "Quien etiqueta aplica sus prejuicios"]], "x": "El sesgo puede entrar en cualquier etapa." },
+        { "t": "vf", "q": "Si quitas la columna «género», el sesgo de género desaparece.", "r": false, "x": "Otras columnas pueden delatarlo, como el colegio o las actividades. Se llaman variables sustitutas (proxies)." },
+        { "t": "teoria", "h": "Medir por grupos", "p": ["Un 95% de acierto general puede esconder 99% en un grupo y 70% en otro. Hay que **separar las métricas por grupo**."], "fig": { "barras": [["Grupo A", 0.99], ["Grupo B", 0.7]] }, "clave": "El promedio puede tapar una injusticia." },
+        { "t": "opcion", "q": "Un sistema acierta 96% en total. ¿Qué más pides ver?", "o": ["El acierto en cada grupo de personas", "El tiempo que tarda en responder", "La cantidad de parámetros que tiene", "El acierto que tuvo al entrenar"], "x": "Sin ese desglose no sabes a quién le falla." },
+        { "t": "teoria", "h": "Qué se puede hacer", "p": ["Datos más representativos, métricas por grupo, equipos diversos, revisión humana y una vía para **reclamar**.", "A veces la mejor decisión es **no usar IA** para esa tarea."], "clave": "Que se pueda automatizar no significa que se deba." },
+        { "t": "varias", "q": "¿Qué ayuda a reducir sesgos?", "si": ["Medir por grupos", "Ampliar la variedad de datos", "Permitir reclamar una decisión"], "no": ["Confiar porque «la máquina es neutral»", "Ocultar los errores"], "x": "La neutralidad no viene de fábrica: se trabaja." },
+        { "t": "opcion", "q": "Un colegio quiere que una IA decida sola las becas. ¿Qué es lo más responsable?", "o": ["Que apoye, y que personas decidan y expliquen", "Que decida sola, porque así no hay favoritismos", "Que decida sola y no se explique el motivo", "Que decida, y revisar solo si alguien se queja"], "x": "Las decisiones que afectan vidas necesitan responsables humanos." }
+      ]
+    },
+    {
+      "id": "u12-l2", "titulo": "Privacidad y engaños", "resumen": "Qué no compartir, cómo verificar y qué hacer ante un deepfake.",
+      "pasos": [
+        { "t": "teoria", "h": "Antes de pegar algo en un chat", "p": ["Lo que escribes puede guardarse y, según el servicio y tus ajustes, usarse para mejorar modelos.", "No compartas contraseñas, documentos de identidad, datos médicos, ni información **de otras personas** sin permiso."], "clave": "Si no lo publicarías, no lo pegues sin revisar los ajustes." },
+        { "t": "clasifica", "q": "¿Lo compartirías con un chat público?", "g": { "Sin problema": ["Una duda de álgebra", "Un cuento que inventaste"], "Mejor no": ["La foto del documento de tu mamá", "La lista de notas de tu salón"] }, "x": "Los datos de otras personas no son tuyos para compartir." },
+        { "t": "opcion", "q": "Necesitas ayuda para redactar una carta con datos privados. ¿Qué haces?", "o": ["Reemplazarlos por datos ficticios", "Pegar todo tal cual", "Enviar también tu contraseña", "Compartir el chat en público"], "x": "Usa «Nombre Apellido» y completa los datos reales después." },
+        { "t": "teoria", "h": "Deepfakes", "p": ["Un **deepfake** es una imagen, audio o video falso hecho con IA que imita a alguien real.", "Para verificar: **para**, busca la **fuente original**, compara con otros medios y desconfía de lo que te apura o te enfurece."], "fig": { "flujo": ["Parar", "Buscar la fuente", "Comparar", "Decidir si compartir"] }, "clave": "La emoción fuerte es el anzuelo." },
+        { "t": "orden", "q": "Te llega un video escandaloso. Ordena lo que haces", "o": ["No reenviarlo todavía", "Buscar quién lo publicó primero", "Comparar con fuentes confiables", "Decidir si vale la pena compartirlo"], "x": "Unos minutos de verificación frenan una cadena entera." },
+        { "t": "vf", "q": "Los detectores automáticos de contenido hecho con IA son infalibles.", "r": false, "x": "Fallan en ambos sentidos: acusan textos humanos y dejan pasar textos de IA. No bastan como prueba." },
+        { "t": "teoria", "h": "Si te pasa a ti", "p": ["Crear imágenes íntimas falsas de alguien es violencia, y en muchos países es delito. Si te ocurre a ti o a alguien cercano: **no es tu culpa**, guarda pruebas, reporta en la plataforma y habla con una persona adulta de confianza."], "clave": "No lo compartas ni lo guardes «para mostrar»: busca ayuda." },
+        { "t": "opcion", "q": "En un grupo circula una imagen falsa de una compañera. ¿Qué haces?", "o": ["No reenviarla, apoyarla y avisar a un adulto de confianza", "Reenviarla a pocas personas para que estén avisadas", "Guardarla en tu teléfono por si alguien la pide luego", "No decir nada, porque seguro se olvidará muy pronto"], "x": "Cada reenvío aumenta el daño. El apoyo y el reporte lo frenan." }
+      ]
+    },
+    {
+      "id": "u12-l3", "titulo": "Reglas del juego", "resumen": "La Ley de IA europea clasifica por riesgo; el derecho de autor sigue en debate.",
+      "pasos": [
+        { "t": "teoria", "h": "Regular según el riesgo", "p": ["La **Ley de IA de la Unión Europea** es una de las primeras normas amplias sobre el tema y ha influido en debates de otras regiones. Su idea: más riesgo, más obligaciones."], "fig": { "tabla": [["Nivel", "Ejemplo", "Qué exige"], ["Inaceptable", "Puntuación social", "Prohibido"], ["Alto", "Filtrar currículums", "Controles estrictos"], ["Transparencia", "Chatbots, deepfakes", "Avisar que es IA"], ["Mínimo", "Filtro de spam", "Sin reglas nuevas"]] }, "clave": "No se regula la tecnología en abstracto, sino sus usos." },
+        { "t": "pares", "q": "Une cada uso con su nivel de riesgo en esa ley", "p": [["Puntuar a ciudadanos por su conducta", "Inaceptable"], ["IA que selecciona candidatos a un empleo", "Alto"], ["Un chatbot de atención", "Transparencia"], ["IA en un videojuego", "Mínimo"]], "x": "El mismo modelo puede caer en niveles distintos según su uso." },
+        { "t": "teoria", "h": "Un calendario por etapas", "p": ["Se aplica poco a poco: las primeras prohibiciones desde **febrero de 2025**, los modelos de uso general desde **agosto de 2025** y la transparencia desde **agosto de 2026**.", "En 2026 una reforma aplazó las reglas de alto riesgo a **diciembre de 2027** y, para productos regulados, a **agosto de 2028**. También añadió la prohibición de generar imágenes íntimas sin consentimiento."], "clave": "Las leyes cambian: revisa siempre la fuente oficial." },
+        { "t": "opcion", "q": "Tu empresa pone un chatbot en su web para clientes de la UE. ¿Qué exige la transparencia?", "o": ["Informar que hablan con una IA", "Cerrar la web", "Publicar las contraseñas", "Nada en ningún caso"], "x": "La gente tiene derecho a saber que no habla con una persona." },
+        { "t": "teoria", "h": "¿De quién es lo que crea la IA?", "p": ["Hay dos debates abiertos: si se puede **entrenar** con obras protegidas y quién es **autor** de lo generado. Las respuestas cambian según el país y varios casos siguen en tribunales.", "Mientras tanto: revisa las licencias, no imites a un artista vivo para sustituirlo y di cuándo usaste IA."], "clave": "Legal y correcto no siempre son lo mismo." },
+        { "t": "vf", "q": "Todos los países tienen las mismas leyes sobre IA y derechos de autor.", "r": false, "x": "Varían mucho y siguen cambiando." },
+        { "t": "opcion", "q": "Usaste IA para ordenar las ideas de un ensayo. ¿Qué es lo honesto?", "o": ["Declararlo y seguir las reglas de clase", "No decirlo, porque las ideas eran tuyas", "Decirlo solo si alguien te lo pregunta", "Cambiar palabras para que no se note"], "x": "La transparencia te protege a ti y conserva la confianza." },
+        { "t": "completa", "q": "Completa", "f": "La ley europea clasifica los sistemas por su ___. Los chatbots deben cumplir reglas de ___.", "r": ["riesgo", "transparencia"], "e": ["tamaño", "precio"], "x": "El enfoque por riesgo es la clave para entenderla." }
+      ]
+    },
+    {
+      "id": "u12-l4", "titulo": "Tu misión", "resumen": "Usar la IA para pensar mejor, cuidar el planeta y construir con criterio.",
+      "pasos": [
+        { "t": "teoria", "h": "¿Copiloto o piloto automático?", "p": ["Si la IA hace todo, no aprendes. Si te hace preguntas, te da pistas y revisa tus intentos, aprendes más.", "Prueba: «No me des la respuesta. Hazme preguntas hasta que la encuentre»."], "clave": "Úsala para entrenar tu mente, no para apagarla." },
+        { "t": "clasifica", "q": "¿Copiloto o piloto automático?", "g": { "Copiloto": ["Pedir que critique tu borrador", "Pedir una pista de un ejercicio"], "Piloto automático": ["Entregar un ensayo que no leíste", "Copiar código que no entiendes"] }, "x": "La diferencia es quién hace el esfuerzo de pensar." },
+        { "t": "teoria", "h": "El costo invisible", "p": ["Entrenar y usar modelos consume electricidad y, en muchos centros de datos, agua para enfriar. El gasto por consulta varía muchísimo según el modelo y la tarea.", "Elegir el modelo más pequeño que sirva, y no generar por generar, ayuda."], "clave": "Lo eficiente también es responsable." },
+        { "t": "opcion", "q": "Dos modelos resuelven igual de bien tu tarea. ¿Cuál eliges?", "o": ["El más pequeño", "El más grande", "Los dos a la vez", "El más caro"], "x": "Gasta menos energía, cuesta menos y responde antes." },
+        { "t": "teoria", "h": "Lista de despegue", "p": ["Antes de lanzar algo con IA pregúntate: ¿A quién **ayuda** y a quién puede **dañar**? ¿Qué pasa cuando **falla**? ¿La gente **sabe** que es IA? ¿Quién **responde** si algo sale mal?"], "clave": "Si no puedes responder las cuatro, aún no está listo." },
+        { "t": "varias", "q": "¿Qué preguntas harías antes de lanzar tu app?", "si": ["¿Qué pasa si se equivoca?", "¿A quién puede perjudicar?", "¿Quién responde por ella?"], "no": ["¿Cómo oculto que es IA?", "¿Cómo guardo datos sin avisar?"], "x": "Construir bien incluye anticipar el daño." },
+        { "t": "orden", "q": "Ordena tu primer proyecto de IA", "o": ["Elegir un problema real de tu entorno", "Probar la solución más simple", "Medir con casos reales", "Mostrarla y pedir opiniones", "Mejorar"], "x": "Un proyecto pequeño terminado enseña más que uno enorme a medias." },
+        { "t": "vf", "q": "Quien usa una IA sigue siendo responsable de lo que hace con sus resultados.", "r": true, "x": "La herramienta no asume las consecuencias. Las personas sí." }
+      ]
+    }
+  ],
+  "jefe": {
+    "titulo": "El juicio final",
+    "preguntas": [
+      { "t": "opcion", "q": "Un reconocimiento facial falla más con mujeres de piel oscura. ¿Causa más probable?", "o": ["Datos de entrenamiento poco representativos", "Una cámara con demasiada resolución", "Un modelo con demasiados parámetros", "Un umbral igual para todas las fotos"], "x": "Aparecían poco en los datos, así que el modelo aprendió menos de ellas." },
+      { "t": "vf", "q": "Un buen promedio general demuestra que un sistema es justo.", "r": false, "x": "Hay que mirar los resultados de cada grupo." },
+      { "t": "opcion", "q": "¿Qué nivel tiene la puntuación social en la Ley de IA de la UE?", "o": ["Inaceptable: está prohibida", "Alto: permitida con controles", "Transparencia: basta con avisar", "Mínimo: sin reglas nuevas"], "x": "Es una de las prácticas prohibidas." },
+      { "t": "varias", "q": "¿Qué no deberías pegar en un chat público?", "si": ["Tu contraseña", "El historial médico de alguien", "Datos privados de tus compañeros"], "no": ["Una receta de pan", "Una duda de historia"], "x": "Protege tus datos y los de los demás." },
+      { "t": "opcion", "q": "Un video te enfurece y pide compartirlo «antes de que lo borren». ¿Qué haces?", "o": ["Parar y buscar la fuente", "Compartirlo ya", "Compartirlo con una advertencia", "Creerlo si tiene subtítulos"], "x": "La urgencia y la emoción son señales de alerta." },
+      { "t": "pares", "q": "Une", "p": [["Proxy", "Dato que delata otro oculto"], ["Deepfake", "Contenido falso que imita a alguien"], ["Riesgo alto", "Uso permitido con controles estrictos"]], "x": "Conceptos para debatir con fundamento." },
+      { "t": "opcion", "q": "¿Cuál es el mejor uso para aprender matemáticas?", "o": ["Pedir pistas y que revise tu procedimiento", "Pedir el resultado y comprobar que coincide", "Pedir que resuelva la tarea y leerla después", "Pedir la fórmula y saltarse los ejercicios"], "x": "El esfuerzo es lo que fija el aprendizaje." },
+      { "t": "vf", "q": "A veces lo más responsable es no usar IA en una tarea.", "r": true, "x": "Saber cuándo no usarla también es dominarla." }
+    ]
+  },
+  "fuentes": [
+    { "nombre": "Ley de IA (Comisión Europea)", "url": "https://digital-strategy.ec.europa.eu/es/policies/regulatory-framework-ai", "nota": "Niveles de riesgo, prohibiciones y calendario oficial." },
+    { "nombre": "Recomendación sobre la ética de la IA (UNESCO)", "url": "https://www.unesco.org/es/artificial-intelligence/recommendation-ethics", "nota": "Principios acordados por sus Estados miembros." },
+    { "nombre": "Equidad en el aprendizaje automático (Google)", "url": "https://developers.google.com/machine-learning/crash-course/fairness?hl=es", "nota": "Tipos de sesgo y cómo evaluarlos." }
+  ]
+}
