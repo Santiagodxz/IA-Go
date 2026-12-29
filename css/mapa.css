@@ -1,0 +1,71 @@
+/* Mapa de la ruta y panel del día */
+.con-panel { display: grid; gap: 2rem; }
+.mapa { max-width: 34rem; width: 100%; margin: 0 auto; }
+.panel { display: none; }
+.sector { scroll-margin-top: 5rem; margin-bottom: 2.5rem; }
+.sector-cab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--c); color: #03212a; padding: 1.1rem 1.25rem; margin-bottom: 2.75rem; clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+.sector-cab p { font-size: .9375rem; line-height: 1.45; }
+.sector-cab h2 { font-size: 1.5rem; margin: .1rem 0 .25rem; }
+.sector-num { font: 700 .9375rem var(--titulos); }
+.sector-num span { font-weight: 500; } .sector-num span::before { content: ' · '; }
+.sector-guia { display: grid; justify-items: center; flex: none; color: inherit; font: 700 .8125rem var(--titulos); text-decoration: none; padding: .55rem .7rem; box-shadow: inset 0 0 0 2px #03212a; }
+.sector-guia:hover { background: #03212a; color: var(--c); }
+.sector-guia:focus-visible { outline: 3px solid #03212a; outline-offset: -7px; }
+.sector.bloqueado .sector-cab { background: var(--panel); color: var(--suave); }
+.sector.bloqueado .sector-cab h2 { color: var(--texto); }
+.sector.bloqueado .sector-guia { box-shadow: inset 0 0 0 2px var(--linea-viva); color: var(--texto); }
+.sector.bloqueado .ruta-planeta { opacity: .4; filter: saturate(.35); }
+.sector-cerrado { display: flex; gap: .6rem; color: var(--suave); font-size: .9375rem; background: var(--hondo); padding: .9rem 1rem; }
+
+.ruta { position: relative; width: min(100%, 22.5rem); margin: 0 auto; }
+.ruta-linea { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ruta-linea path { fill: none; stroke: var(--linea); stroke-width: 6; stroke-dasharray: 2 14; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ruta-linea path.hecho { stroke: var(--c); stroke-dasharray: none; }
+.ruta-planeta { position: absolute; top: 11rem; width: 10rem; }
+.ruta-planeta.izq { left: -1.500rem; } .ruta-planeta.der { right: -1.500rem; }
+.ruta-planeta .planeta { width: 100%; }
+.ruta-planeta .mascota { position: absolute; width: 4rem; left: 50%; top: -3.400rem; margin-left: -2rem; }
+
+.nodo { position: absolute; width: 9rem; margin-left: -4.500rem; text-align: center; }
+.nodo > a, .nodo-inerte { display: grid; justify-items: center; gap: .3rem; color: var(--texto); text-decoration: none; }
+.nodo-cara { --oct: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); position: relative; isolation: isolate; width: 5.250rem; height: 5.250rem; display: grid; place-items: center; padding-bottom: 8px; color: #03212a; }
+.nodo-cara::before, .nodo-cara::after { content: ''; position: absolute; clip-path: var(--oct); z-index: -1; }
+.nodo-cara::before { inset: 8px 0 0; background: color-mix(in oklab, var(--c) 55%, #03212a); }
+.nodo-cara::after { inset: 0 0 8px; background: var(--c); transition: transform var(--rapido); }
+.nodo-cara .icono { width: 2.250rem; height: 2.250rem; transition: transform var(--rapido); }
+.nodo a:hover .nodo-cara::after { background: color-mix(in oklab, var(--c) 82%, #fff); }
+.nodo a:active .nodo-cara::after, .nodo a:active .nodo-cara .icono { transform: translateY(6px); }
+.nodo a:focus-visible { outline-offset: 4px; }
+.nodo-nombre { font-size: .875rem; font-weight: 500; line-height: 1.25; background: rgb(3 28 36 / .85); padding: .1rem .4rem; text-wrap: balance; }
+.nodo.cerrado .nodo-cara { color: var(--linea-viva); }
+.nodo.cerrado .nodo-cara::before { background: #06242e; } .nodo.cerrado .nodo-cara::after { background: var(--panel-alto); }
+.nodo.cerrado .nodo-nombre { color: var(--suave); }
+.nodo.jefe .nodo-cara { width: 6rem; height: 6rem; margin-top: -.4rem; }
+.nodo.jefe .nodo-cara .icono { width: 3rem; height: 3rem; }
+.nodo.jefe:not(.hecho):not(.cerrado) .nodo-cara::after { background: var(--texto); }
+.nodo.ahora .nodo-cara .icono { animation: pulso 1.400s ease-in-out infinite alternate; }
+.nodo-globo { --k: 6px; position: absolute; z-index: 2; left: 50%; top: -1.450rem; transform: translateX(-50%); background: var(--texto); color: #03212a; font: 700 .875rem/1 var(--titulos); padding: .5rem .75rem; white-space: nowrap; }
+.mapa-fin { text-align: center; color: var(--suave); padding: 1rem 0 2rem; }
+@keyframes pulso { to { transform: scale(1.180); } }
+
+.panel .tarjeta + .tarjeta { margin-top: 1rem; }
+.tarjeta.dia { display: flex; align-items: center; gap: 1.100rem; }
+.tarjeta.dia h2 { margin: 0; }
+.dia svg { width: 4.750rem; flex: none; }
+.dia path { fill: none; stroke-width: 8; }
+.dia-fondo { stroke: var(--hondo); } .dia-avance { stroke: var(--sol); }
+.misiones { display: grid; gap: 1rem; }
+.misiones li { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: center; font-size: .9375rem; line-height: 1.35; }
+.misiones .icono { color: var(--suave); } .misiones .riel { margin-top: .35rem; }
+.misiones small { font-size: .8125rem; color: var(--sol); font-weight: 600; }
+.misiones .lista .icono, .misiones .lista small { color: var(--bien); } .misiones .lista .riel i { background: var(--bien); }
+.panel .boton { margin-top: .9rem; width: 100%; }
+
+@media (min-width: 60rem) and (max-width: 74.99rem) { .mapa { margin: 0 auto; } }
+@media (min-width: 75rem) {
+  .con-panel { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
+  .panel { display: block; position: sticky; top: 5rem; }
+  .solo-movil { display: none; }
+}
+.solo-movil .panel { display: block; }
+@media (min-width: 75rem) { .solo-movil .panel { display: none; } }

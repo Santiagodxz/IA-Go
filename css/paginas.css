@@ -1,0 +1,48 @@
+/* Portada, repaso, laboratorio, glosario, guía y perfil */
+.pagina { max-width: 50rem; margin: 0 auto; display: grid; gap: 1.250rem; } .pagina > * { min-width: 0; }
+.pagina-cab p { color: var(--suave); font-size: 1.0625rem; margin-top: .4rem; max-width: 38rem; }
+.volver { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.750rem; text-decoration: none; justify-self: start; } .volver:hover { text-decoration: underline; }
+
+.inicio { overflow: hidden; }
+.portada { min-height: min(100dvh, 56rem); display: grid; align-items: center; width: min(100%, 76rem); margin: 0 auto; padding: 2rem 1.250rem; }
+.portada-marca { font: 800 1.750rem var(--titulos); color: var(--sol); margin-bottom: 1rem; }
+.portada h1 { font-size: clamp(2.500rem, 1.600rem + 4.600vw, 5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.01em; }
+.portada-bajada { font-size: clamp(1.0625rem, 1rem + .4vw, 1.250rem); color: #d3eef5; margin: 1.400rem 0 1.750rem; max-width: 34rem; }
+.portada-botones { display: flex; flex-wrap: wrap; gap: .6rem; } .portada-nota { color: var(--suave); font-size: .9375rem; margin-top: 1rem; }
+.portada-escena { position: relative; height: 17rem; margin-top: 1.500rem; }
+.portada-planeta { position: absolute; width: 21rem; right: -4rem; top: 0; } .portada-luna { position: absolute; width: 7.500rem; left: 0; top: 1rem; } .portada-escena .mascota { position: absolute; width: 7.500rem; left: 32%; top: 4.500rem; }
+@media (min-width: 60rem) {
+  .portada { grid-template-columns: 1.150fr 1fr; gap: 2rem; padding: 2rem; }
+  .portada-escena { height: 38rem; margin: 0; } .portada-planeta { width: 46rem; right: -17rem; top: 0; } .portada-luna { width: 11rem; left: 0; top: 0; } .portada-escena .mascota { width: 12rem; left: 3rem; top: 15rem; }
+}
+.portada-ruta { width: min(100%, 76rem); margin: 0 auto; padding: 3rem 1.250rem; } .portada-ruta h2 { font-size: clamp(1.500rem, 1.200rem + 1.500vw, 2.250rem); margin-bottom: 1.750rem; }
+.portada-ruta ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.250rem 2rem; } .portada-ruta li { display: flex; align-items: center; gap: 1rem; } .portada-ruta .planeta { width: 5.250rem; flex: none; } .portada-ruta b { display: block; font: 700 1.125rem/1.25 var(--titulos); color: var(--c); } .portada-ruta span { font-size: .9375rem; line-height: 1.45; display: block; color: #d3eef5; }
+.portada-pie { text-align: center; padding: 1rem 1.250rem 5rem; }
+
+.repaso-principal { display: flex; align-items: center; gap: 1.500rem; } .repaso-principal h2 { font-size: 1.500rem; } .repaso-principal p { margin: .3rem 0 1rem; color: var(--suave); }
+.temas li { display: flex; justify-content: space-between; padding: .6rem 0 .6rem 1rem; box-shadow: inset 5px 0 var(--c); margin-bottom: .4rem; } .temas a { color: var(--texto); }
+
+.labs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: .9rem; }
+.labs a { --k: 14px; position: relative; isolation: isolate; height: 100%; display: flex; gap: 1rem; padding: 1.100rem; background: var(--linea); color: var(--texto); text-decoration: none; } .labs a::before { content: ''; position: absolute; inset: 1.5px; z-index: -1; background: var(--panel); transition: background var(--rapido); } .labs a:hover { background: var(--c); } .labs a:hover::before { background: var(--panel-alto); }
+.labs p { font-size: .9688rem; line-height: 1.45; margin: .2rem 0 .4rem; } .labs small { font-size: .8438rem; color: var(--suave); }
+.labs-icono, .logro-icono { --k: 9px; flex: none; width: 3.250rem; height: 3.250rem; display: grid; place-items: center; background: var(--c); color: #03212a; }
+.labs-hecho { position: absolute; right: .9rem; bottom: .8rem; display: flex; align-items: center; gap: .25rem; font-size: .8438rem; font-weight: 600; color: var(--bien); } .labs-hecho .icono { width: 1.100rem; height: 1.100rem; }
+.pagina-lab .lab-premio { margin: 0; }
+
+.buscador { display: flex; align-items: center; gap: .75rem; background: var(--hondo); box-shadow: inset 0 0 0 2px var(--linea); padding: 0 1rem; } .buscador:focus-within { box-shadow: inset 0 0 0 3px var(--hielo); } .buscador input { flex: 1; min-width: 0; min-height: 3.250rem; border: 0; background: none; } .buscador input:focus-visible { outline: none; } .buscador input::placeholder { color: var(--suave); }
+.terminos { display: grid; gap: .6rem; } .terminos > div { background: rgb(10 52 65 / .85); box-shadow: inset 5px 0 var(--c); padding: .9rem 1.100rem .9rem 1.400rem; } .terminos dt { font: 700 1.125rem var(--titulos); } .terminos dt span { font: 400 .9375rem var(--lectura); color: var(--suave); margin-left: .6rem; } .terminos dd a { display: inline-block; font-size: .875rem; margin-left: .5rem; }
+
+.guia-cab { display: flex; align-items: center; gap: 1.250rem; } .guia-cab .planeta { width: clamp(6rem, 22vw, 10rem); flex: none; } .guia-cab h1 { color: var(--c); }
+.guia .tarjeta > p { color: var(--suave); margin-bottom: .8rem; } .guia .tarjeta .boton { margin-top: 1rem; } .claves { display: grid; gap: .55rem; } .claves li { padding-left: 1.100rem; box-shadow: inset 3px 0 var(--c); } .guia > .boton { justify-self: center; }
+.fuentes { display: grid; gap: .9rem; } .fuentes a { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; } .fuentes .icono { width: 1rem; height: 1rem; } .fuentes span { display: block; font-size: .9375rem; color: var(--suave); }
+
+.perfil-cab { display: flex; align-items: center; gap: 1.250rem; } .perfil-cab > div { flex: 1; } .perfil-cab p { color: var(--sol); font: 600 1.0625rem var(--titulos); margin: .2rem 0 .5rem; } .perfil-cab small { color: var(--suave); font-size: .875rem; }
+.pagina > .cifras { justify-content: space-between; padding: .5rem .25rem; }
+.semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: .5rem; text-align: center; font-size: .875rem; } .semana li { display: grid; grid-template-rows: 1.500rem 7rem auto; gap: .3rem; } .semana b { font-family: var(--titulos); font-variant-numeric: tabular-nums; } .semana-riel { display: flex; align-items: flex-end; background: var(--hondo); } .semana-riel i { width: 100%; background: var(--linea-viva); } .semana .meta i { background: var(--sol); } .semana li > span:last-child { color: var(--suave); }
+.logros { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.750rem, 1fr)); gap: 1.250rem .9rem; } .logros li { display: grid; justify-items: center; text-align: center; align-content: start; } .logros b { margin-top: .6rem; line-height: 1.3; } .logros li > span:not(.logro-icono, .solo-lector) { font-size: .875rem; color: var(--suave); line-height: 1.4; } .logro-icono { width: 4rem; height: 4rem; --k: 14px; background: var(--hondo); color: var(--linea-viva); } .ganado .logro-icono { background: var(--sol); color: var(--sobre-sol); } .logros li:not(.ganado) b { color: var(--suave); }
+.ajustes { display: grid; gap: .3rem; } .ajustes .campo { margin-bottom: 1rem; } .selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: 1rem; } .selector button { --k: 9px; border: 0; background: var(--hondo); padding: .7rem .4rem; line-height: 1.3; } .selector button b { display: block; } .selector button span { font-size: .8438rem; } .selector button:hover { background: var(--panel-alto); } .selector button[aria-pressed=true] { background: var(--sol); color: var(--sobre-sol); }
+.interruptor { display: flex; align-items: center; justify-content: space-between; background: none; border: 0; padding: .6rem 0; min-height: 3rem; font-weight: 600; } .interruptor i { width: 3.500rem; height: 1.750rem; background: var(--hondo); box-shadow: inset 0 0 0 2px var(--linea-viva); position: relative; } .interruptor i::after { content: ''; position: absolute; inset: 5px auto 5px 5px; width: 1.250rem; background: var(--linea-viva); transition: transform var(--rapido), background var(--rapido); } .interruptor[aria-checked=true] i::after { transform: translateX(1.625rem); background: var(--sol); }
+.tarjeta .lab-fila { margin-top: 1rem; }
+.solo-movil .tarjeta { margin: 0; } .solo-movil .panel { display: grid; gap: 1.250rem; } .solo-movil .panel .tarjeta + .tarjeta { margin-top: 0; }
+@media (min-width: 75rem) { .solo-movil, .solo-movil .panel { display: none; } }
+@media (max-width: 30rem) { .repaso-principal { align-items: flex-start; } .repaso-principal .mascota { width: 4.500rem; } }
