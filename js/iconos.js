@@ -5,6 +5,7 @@ const TRAZOS = {
   mapa: '<path d="M5 19c4 0 3-6 7-6s3-7 7-7"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="6" r="2"/>',
   repaso: '<path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/>',
   lab: '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>',
+  herramientas: '<path d="M9 8V6.500A2.500 2.500 0 0 1 11.500 4h1A2.500 2.500 0 0 1 15 6.500V8"/><rect x="3.500" y="8" width="17" height="12" rx="3.500"/><path d="M3.500 13.500h6M14.500 13.500h6"/><circle cx="12" cy="13.500" r="2.500"/>',
   glosario: '<path d="M8 4h6.500L19 8.500V17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M9 12h6M9 16h4"/>',
   perfil: '<rect x="5" y="4" width="14" height="10.500" rx="5"/><path d="M9.500 9.200h.01M14.500 9.200h.01"/><path d="M7 21c0-2.500 2-4 5-4s5 1.500 5 4"/>',
   racha: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z"/>',

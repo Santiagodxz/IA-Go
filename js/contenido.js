@@ -3,6 +3,9 @@ import { estado } from './estado.js';
 
 export let sectores = [];
 export let glosario = [];
+export let usos = [];            // grupos de herramientas: automatizar, investigar…
+export let herramientas = [];
+export let revisado = '';
 const lecciones = new Map();   // id -> { leccion, sector, indice }
 
 export async function cargarContenido() {
@@ -11,9 +14,11 @@ export async function cargarContenido() {
     if (!r.ok) throw new Error(`${ruta}: ${r.status}`);
     return r.json();
   };
-  const [indice, terminos] = await Promise.all([pedir('indice.json'), pedir('glosario.json')]);
+  const [indice, terminos, utiles] = await Promise.all([pedir('indice.json'), pedir('glosario.json'), pedir('herramientas.json')]);
   sectores = await Promise.all(indice.sectores.map((archivo) => pedir(`sectores/${archivo}`)));
   glosario = terminos;
+  ({ usos, revisado } = utiles);
+  herramientas = usos.flatMap((uso) => uso.herramientas.map((t) => Object.assign(t, { uso, s: t.s || uso.s })));
   sectores.forEach((sector, n) => {
     sector.n = n + 1;
     sector.lecciones.forEach((leccion, indice) => lecciones.set(leccion.id, { leccion, sector, indice }));

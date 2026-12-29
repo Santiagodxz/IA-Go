@@ -1,0 +1,389 @@
+{
+  "revisado": "diciembre de 2026",
+  "usos": [
+    {
+      "id": "asistentes", "t": "Asistentes", "s": "u05",
+      "d": "Conversan, redactan, resumen y analizan archivos. Son el mejor punto de partida: sirven para un poco de todo.",
+      "herramientas": [
+        {
+          "id": "chatgpt", "n": "ChatGPT", "url": "https://chatgpt.com/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Asistente de OpenAI para conversar, redactar, analizar archivos e investigar en la web.",
+          "para": ["Redactar y corregir correos, informes y publicaciones.", "Resumir archivos y sacar datos de una tabla.", "Investigar un tema y recibir un informe con fuentes."],
+          "ej": "Subes el acta de una reunión y le pides la lista de acuerdos, con responsable y fecha de cada uno.",
+          "si": "quieres un asistente general y empezar sin pagar",
+          "ojo": "En las cuentas personales, tus conversaciones pueden usarse para entrenar modelos si no desactivas esa opción. En las cuentas de empresa viene desactivada.",
+          "precio": "Tiene un plan gratis con límites de uso. Los planes de pago amplían esos límites."
+        },
+        {
+          "id": "claude", "n": "Claude", "url": "https://claude.com/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Asistente de Anthropic para escribir, analizar documentos y crear páginas o presentaciones.",
+          "para": ["Escribir y revisar textos largos.", "Comparar documentos y ordenar sus diferencias.", "Crear documentos, páginas y presentaciones que puedes compartir con un enlace."],
+          "ej": "Le das tres propuestas de proveedores y arma una tabla con el precio, el plazo y los riesgos de cada una.",
+          "si": "trabajas con documentos largos o quieres compartir el resultado como una página",
+          "ojo": "Puede equivocarse con las cifras. Compáralas con el documento original antes de enviarlas.",
+          "precio": "Tiene un plan gratis con límites de uso y de proyectos. Los planes de pago amplían esos límites."
+        },
+        {
+          "id": "gemini", "n": "Gemini", "url": "https://gemini.google.com/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Asistente de Google. Funciona en su propia app y dentro de Gmail, Documentos, Hojas de cálculo y Meet.",
+          "para": ["Redactar y resumir correos en Gmail.", "Crear borradores en Documentos y completar tablas en Hojas de cálculo.", "Tomar notas y sacar pendientes de una reunión de Meet."],
+          "ej": "Abres un hilo de veinte correos y le pides un resumen con lo que todavía espera tu respuesta.",
+          "si": "tu trabajo está en Gmail y Google Drive",
+          "ojo": "Lo que puedes hacer dentro de Gmail, Documentos y Meet depende del plan de Google Workspace de tu empresa.",
+          "precio": "La app tiene un plan gratis. En Google Workspace, las funciones cambian según el plan contratado."
+        },
+        {
+          "id": "copilot", "n": "Microsoft Copilot", "url": "https://learn.microsoft.com/es-es/copilot/plan/copilot-overview", "nivel": "Sin código", "gratis": true, "costo": "Chat gratis",
+          "q": "Asistente de Microsoft. El chat responde con información de la web y, con licencia, también con tus correos, archivos y reuniones.",
+          "para": ["Resumir reuniones de Teams y correos de Outlook.", "Preparar borradores en Word y PowerPoint.", "Encontrar información en los archivos de la empresa."],
+          "ej": "Llegas tarde a una reunión de Teams y le preguntas qué se decidió y qué tarea te asignaron.",
+          "si": "tu empresa trabaja con Word, Outlook y Teams",
+          "ojo": "Usarlo dentro de Word, PowerPoint o Teams exige una licencia que lo incluya. Pregunta en tu empresa antes de contar con él.",
+          "precio": "El chat básico no tiene costo adicional. La versión que usa los datos de tu trabajo se paga aparte."
+        }
+      ]
+    },
+    {
+      "id": "automatizar", "t": "Automatizar", "s": "u08",
+      "d": "Conectan tus aplicaciones para que una tarea repetida se haga sola: copiar datos, enviar avisos, pedir aprobaciones.",
+      "herramientas": [
+        {
+          "id": "n8n", "n": "n8n", "url": "https://docs.n8n.io/", "nivel": "Algo técnico", "gratis": true, "costo": "Gratis si la instalas tú",
+          "q": "Plataforma para automatizar procesos uniendo bloques, llamados nodos. También permite crear agentes de IA.",
+          "para": ["Conectar aplicaciones y API, aunque no exista una integración lista.", "Añadir IA a un proceso para clasificar, resumir o extraer datos.", "Crear agentes que usan tus propias herramientas."],
+          "ej": "Llega un correo con una factura. El flujo extrae el proveedor, el monto y la fecha, los guarda en una hoja y avisa por chat si pasa de cierto valor.",
+          "si": "quieres control total o que los datos se queden en tu servidor",
+          "ojo": "Si la instalas tú, también te encargas de las actualizaciones, las copias de seguridad y la protección del servidor.",
+          "precio": "La edición Community es gratis en tu propio servidor. La versión en la nube es de pago y tiene 14 días de prueba."
+        },
+        {
+          "id": "power-automate", "n": "Power Automate", "url": "https://learn.microsoft.com/es-es/power-automate/", "nivel": "Sin código", "gratis": false, "costo": "Con Microsoft 365",
+          "q": "Herramienta de Microsoft para automatizar tareas entre Outlook, Teams, SharePoint, Excel y otras aplicaciones.",
+          "para": ["Pedir aprobaciones y guardar la respuesta.", "Mover archivos y datos entre las aplicaciones de la empresa.", "Manejar programas de escritorio que no tienen API, con los flujos de escritorio."],
+          "ej": "Alguien pide vacaciones en un formulario. Su jefe aprueba desde Teams y la respuesta queda guardada en SharePoint.",
+          "si": "tu empresa ya usa Microsoft 365",
+          "ojo": "Muchos tutoriales enseñan a crear flujos describiéndoselos a Copilot en el editor. Microsoft retiró esa función el 30 de noviembre de 2026: ahora se parte de una plantilla o de cero.",
+          "precio": "Muchos planes de Microsoft 365 incluyen los flujos con conectores estándar. Los conectores premium y los robots se pagan aparte."
+        },
+        {
+          "id": "zapier", "n": "Zapier", "url": "https://zapier.com/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Conecta miles de aplicaciones con reglas del tipo «cuando pase esto, haz aquello».",
+          "para": ["Pasar los datos de un formulario a tu lista de clientes.", "Avisar por chat o correo cuando ocurre algo.", "Añadir un paso de IA que resume o clasifica un texto."],
+          "ej": "Una persona llena el formulario de contacto. Zapier la registra en el CRM y avisa al vendedor de su ciudad.",
+          "si": "quieres tener tu primer flujo hoy, sin nada técnico",
+          "ojo": "Se cobra por tareas: cada acción completada cuenta. En el plan gratis, cada flujo tiene solo dos pasos.",
+          "precio": "Tiene un plan gratis con un tope de tareas al mes. Los flujos de más pasos son de pago."
+        },
+        {
+          "id": "make", "n": "Make", "url": "https://www.make.com/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Automatización visual: armas el flujo como un mapa de módulos conectados y ves pasar los datos.",
+          "para": ["Crear flujos con varios caminos según una condición.", "Transformar datos antes de enviarlos a otra aplicación.", "Conectar tiendas, redes sociales, hojas de cálculo y correo."],
+          "ej": "Entra un pedido. Si es local, avisa al repartidor; si es de otra ciudad, crea la guía de envío.",
+          "si": "tu flujo tiene varios caminos y prefieres verlo dibujado",
+          "ojo": "Cada acción gasta créditos. Un flujo que revisa si hay novedades cada pocos minutos puede consumirlos rápido.",
+          "precio": "Tiene un plan gratis con créditos al mes y dos flujos activos. Los planes de pago amplían ambos."
+        },
+        {
+          "id": "uipath", "n": "UiPath", "url": "https://www.uipath.com/", "nivel": "Algo técnico", "gratis": true, "costo": "Plan gratis",
+          "q": "Automatización robótica de procesos (RPA): robots que usan los programas como una persona, con clics y teclado.",
+          "para": ["Automatizar sistemas antiguos que no tienen API.", "Procesar grandes cantidades de documentos.", "Coordinar robots, agentes de IA y personas en un mismo proceso."],
+          "ej": "Cada noche, un robot entra al sistema contable, descarga los movimientos del día y los compara con la hoja de ventas.",
+          "si": "el programa que quieres automatizar es antiguo o no se puede conectar",
+          "ojo": "El robot depende de lo que ve en pantalla. Si el programa cambia de aspecto, puede fallar y hay que ajustarlo.",
+          "precio": "El plan Community es gratis para personas y empresas pequeñas. El uso empresarial es de pago."
+        }
+      ]
+    },
+    {
+      "id": "agentes", "t": "Crear agentes", "s": "u09",
+      "d": "Para construir asistentes que conocen los documentos y las reglas de tu empresa, no solo la información general.",
+      "herramientas": [
+        {
+          "id": "copilot-studio", "n": "Copilot Studio", "url": "https://learn.microsoft.com/es-es/microsoft-copilot-studio/fundamentals-what-is-copilot-studio", "nivel": "Sin código", "gratis": false, "costo": "De pago",
+          "q": "Estudio de Microsoft para crear agentes y flujos con muy poco código.",
+          "para": ["Crear un agente que responde con los documentos de la empresa.", "Publicarlo en Teams, SharePoint o un sitio web.", "Conectarlo con otros sistemas para que complete tareas."],
+          "ej": "Recursos Humanos publica en Teams un agente que resuelve dudas sobre permisos y nómina a partir de sus manuales.",
+          "si": "tu empresa usa Microsoft 365 y quiere un agente en Teams",
+          "ojo": "El agente responde con lo que le das. Un manual desactualizado produce respuestas desactualizadas, así que asigna a alguien que lo revise.",
+          "precio": "Se paga con créditos según el uso. Parte del uso interno viene con la licencia de Microsoft 365 Copilot."
+        },
+        {
+          "id": "dify", "n": "Dify", "url": "https://docs.dify.ai/", "nivel": "Algo técnico", "gratis": true, "costo": "Gratis si la instalas tú",
+          "q": "Plataforma para crear aplicaciones con modelos de lenguaje, RAG y agentes desde un editor visual.",
+          "para": ["Crear un buscador que responde con tus documentos.", "Probar varios modelos con las mismas preguntas.", "Publicar un chat o conectarlo a tu página por API."],
+          "ej": "Soporte técnico carga 200 manuales en PDF y crea un chat que responde indicando de qué documento salió cada respuesta.",
+          "si": "quieres practicar RAG con tus documentos y poder instalarla en tu servidor",
+          "ojo": "El código es público, pero su licencia añade condiciones. Léela antes de vender un servicio basado en ella.",
+          "precio": "La edición Community es gratis en tu servidor. La nube tiene un plan gratis limitado."
+        },
+        {
+          "id": "ollama", "n": "Ollama", "url": "https://ollama.com/", "nivel": "Algo técnico", "gratis": true, "costo": "Gratis en tu equipo", "s": "u10",
+          "q": "Programa que descarga modelos abiertos y los hace funcionar en tu propia computadora.",
+          "para": ["Trabajar con textos confidenciales sin enviarlos a internet.", "Probar modelos abiertos sin pagar por uso.", "Dar un modelo local a tus flujos de n8n o de Dify."],
+          "ej": "Un despacho resume contratos en un equipo propio, sin enviarlos a ningún servicio externo.",
+          "si": "los datos no pueden salir de tu equipo",
+          "ojo": "Pide una computadora con bastante memoria. También ofrece modelos en la nube, y esos sí envían tus datos fuera.",
+          "precio": "Usarlo en tu equipo es gratis. Los modelos en la nube se cobran por uso."
+        }
+      ]
+    },
+    {
+      "id": "investigar", "t": "Investigar", "s": "u07",
+      "d": "Buscan, leen y resumen por ti, y muestran de dónde salió cada respuesta para que puedas comprobarla.",
+      "herramientas": [
+        {
+          "id": "perplexity", "n": "Perplexity", "url": "https://www.perplexity.ai/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Buscador con IA que responde con un texto y enlaza las páginas que usó.",
+          "para": ["Conocer rápido un tema, una empresa o un mercado.", "Comparar productos con información reciente.", "Reunir fuentes para un informe."],
+          "ej": "Antes de visitar a un cliente, pides un resumen de su sector con las noticias del último mes y abres las fuentes clave.",
+          "si": "necesitas información actual de la web con enlaces",
+          "ojo": "Que haya una cita no significa que la página diga eso. Abre los enlaces de los datos importantes.",
+          "precio": "Tiene un plan gratis con búsquedas básicas y pocas búsquedas profundas al día."
+        },
+        {
+          "id": "gemini-notebook", "n": "Gemini Notebook", "antes": "NotebookLM", "url": "https://notebook.google/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Cuaderno de Google que responde a partir de los documentos que tú subes y señala de dónde sale cada dato.",
+          "para": ["Hacer preguntas a informes, PDF, páginas y audios.", "Crear resúmenes, guías de estudio y cuestionarios.", "Convertir tus documentos en un audio tipo pódcast."],
+          "ej": "Empiezas en un trabajo nuevo, subes los manuales y le preguntas cómo se hace cada trámite.",
+          "si": "ya tienes los documentos y quieres entenderlos",
+          "ojo": "No subas documentos internos a tu cuenta personal. Pregunta si tu empresa tiene una cuenta para eso.",
+          "precio": "Tiene un plan gratis con un tope de fuentes por cuaderno. Los planes de Google AI lo amplían."
+        },
+        {
+          "id": "elicit", "n": "Elicit", "url": "https://elicit.com/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Asistente de investigación que busca artículos científicos y extrae sus datos en una tabla.",
+          "para": ["Encontrar estudios sobre una pregunta concreta.", "Comparar método, muestra y resultados de varios artículos.", "Preparar una revisión de literatura."],
+          "ej": "Un equipo de salud ocupacional reúne estudios sobre pausas activas y compara sus resultados en una tabla.",
+          "si": "necesitas estudios científicos y no opiniones de la web",
+          "ojo": "Está pensada para artículos académicos, no para noticias. Lee el estudio antes de citarlo.",
+          "precio": "El plan gratis incluye búsquedas y resúmenes. Los informes y las revisiones completas tienen límites."
+        }
+      ]
+    },
+    {
+      "id": "escribir", "t": "Escribir y reunirse", "s": "u04",
+      "d": "Traducen, corrigen, ordenan las notas del equipo y convierten las reuniones en resúmenes con pendientes.",
+      "herramientas": [
+        {
+          "id": "deepl", "n": "DeepL", "url": "https://www.deepl.com/es/translator", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Traductor que cuida el tono y conserva el formato de los documentos. También mejora textos con DeepL Write.",
+          "para": ["Traducir correos y mensajes para clientes.", "Traducir archivos de Word, PowerPoint o PDF completos.", "Pulir un texto para que suene más natural."],
+          "ej": "Recibes un contrato en alemán, lo traduces completo para entenderlo y lo envías a revisión legal.",
+          "si": "escribes o lees a menudo en otro idioma",
+          "ojo": "No uses la versión gratis con textos confidenciales: puede guardarlos para mejorar el servicio. DeepL Pro no lo hace.",
+          "precio": "Traducir texto es gratis con un límite por vez. El plan gratis permite muy pocos documentos al mes."
+        },
+        {
+          "id": "grammarly", "n": "Grammarly", "url": "https://www.grammarly.com/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Corrector que revisa ortografía, gramática y tono mientras escribes en el navegador o en el correo.",
+          "para": ["Corregir errores antes de enviar un mensaje.", "Ajustar el tono: más formal, más directo o más amable.", "Escribir con más seguridad en inglés."],
+          "ej": "Respondes en inglés a un cliente molesto y te avisa de que una frase puede sonar brusca.",
+          "si": "quieres correcciones en el momento, sin copiar y pegar",
+          "ojo": "En español, el plan gratis corrige lo básico y limita las sugerencias avanzadas de cada día.",
+          "precio": "La corrección básica es gratis. Las sugerencias de estilo y tono sin tope son de pago."
+        },
+        {
+          "id": "notion", "n": "Notion", "url": "https://www.notion.com/es/product/ai", "nivel": "Sin código", "gratis": false, "costo": "IA de pago",
+          "q": "Espacio de trabajo para notas, documentos y proyectos, con una IA que busca, resume y redacta.",
+          "para": ["Buscar respuestas en las notas y aplicaciones del equipo.", "Transcribir y resumir reuniones.", "Crear agentes que se encargan de tareas repetidas."],
+          "ej": "Preguntas qué se acordó con un cliente y responde con enlaces a las notas de cada reunión.",
+          "si": "tu equipo quiere tener notas, tareas y documentos en un solo lugar",
+          "ojo": "La IA encuentra solo lo que está escrito. Si el equipo no documenta, no hay nada que buscar.",
+          "precio": "Notion tiene un plan gratis, pero la IA completa viene en los planes Business y Enterprise."
+        },
+        {
+          "id": "fireflies", "n": "Fireflies", "url": "https://fireflies.ai/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Asistente que entra a tus reuniones en línea, las transcribe y las resume. Funciona en español y muchos idiomas más.",
+          "para": ["Recibir el resumen y los pendientes de cada reunión.", "Buscar en qué momento se habló de un tema.", "Pasar las notas a otras aplicaciones, en los planes de pago."],
+          "ej": "Al terminar una llamada de ventas recibes el resumen, los pendientes y lo que el cliente dijo sobre el precio.",
+          "si": "tienes muchas reuniones en línea y nadie quiere tomar notas",
+          "ojo": "Pide permiso a todos antes de grabar. En muchos países es obligatorio.",
+          "precio": "El plan gratis transcribe reuniones, con límites de almacenamiento y de resúmenes."
+        },
+        {
+          "id": "otter", "n": "Otter", "url": "https://otter.ai/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Transcribe reuniones y conversaciones en vivo, y responde preguntas sobre lo que se dijo.",
+          "para": ["Tener la transcripción mientras la persona habla.", "Transcribir entrevistas grabadas.", "Preguntar por un tema sin volver a escuchar el audio."],
+          "ej": "Grabas una entrevista de trabajo, con permiso, y le pides las respuestas sobre experiencia y horario.",
+          "si": "también necesitas transcribir conversaciones en persona",
+          "ojo": "El plan gratis limita los minutos al mes y la duración de cada conversación. Avisa siempre que estás grabando.",
+          "precio": "Tiene un plan gratis con minutos limitados al mes. Los planes de pago los amplían."
+        }
+      ]
+    },
+    {
+      "id": "disenar", "t": "Diseñar", "s": "u11",
+      "d": "Convierten una idea en una presentación, una pieza para redes o un prototipo, aunque no sepas diseñar.",
+      "herramientas": [
+        {
+          "id": "gamma", "n": "Gamma", "url": "https://gamma.app/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Crea presentaciones, documentos y páginas a partir de una descripción o de tus notas.",
+          "para": ["Tener un primer borrador de presentación en minutos.", "Convertir un documento en diapositivas.", "Compartir la presentación con un enlace."],
+          "ej": "Pegas las notas de tu proyecto y obtienes diez diapositivas para ajustar antes de la reunión con gerencia.",
+          "si": "necesitas una presentación y tienes poco tiempo",
+          "ojo": "Revisa cada dato, porque puede añadir cifras que no le diste. En el plan gratis, los archivos llevan la marca de Gamma.",
+          "precio": "El plan gratis trae créditos de IA para empezar. Quitar la marca es de pago."
+        },
+        {
+          "id": "canva", "n": "Canva", "url": "https://www.canva.com/es_es/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Editor de diseño con plantillas y funciones de IA para crear, escribir y retocar imágenes.",
+          "para": ["Crear publicaciones, carteles, videos cortos y presentaciones.", "Borrar el fondo o un objeto de una foto.", "Adaptar un mismo diseño a varios tamaños, en los planes de pago."],
+          "ej": "Una panadería prepara el cartel, la historia y el volante de su promoción con los mismos colores y la misma foto.",
+          "si": "haces piezas para redes o carteles y no eres diseñador",
+          "ojo": "En el plan gratis, las funciones de IA tienen un cupo mensual.",
+          "precio": "El editor es gratis. Más plantillas, funciones y cupo de IA son de pago."
+        },
+        {
+          "id": "figma", "n": "Figma Make", "url": "https://www.figma.com/make/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Función de Figma que convierte una descripción o un diseño en un prototipo que se puede usar.",
+          "para": ["Probar una idea de app o página antes de programarla.", "Mostrar a un cliente cómo funcionaría una pantalla.", "Explicar al equipo técnico lo que quieres construir."],
+          "ej": "Describes la pantalla de reservas de un restaurante y esa misma tarde la pruebas con dos clientes.",
+          "si": "quieres mostrar una app antes de programarla",
+          "ojo": "Un prototipo que funciona no es un producto terminado: faltan la seguridad, los datos reales y las pruebas.",
+          "precio": "Se puede probar en el plan gratis Starter, con créditos limitados."
+        },
+        {
+          "id": "firefly", "n": "Adobe Firefly", "url": "https://www.adobe.com/es/products/firefly.html", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Genera imágenes y video. Los modelos de Adobe se entrenan con contenido con licencia o de dominio público.",
+          "para": ["Crear imágenes para campañas y presentaciones.", "Ampliar una foto o cambiar una parte.", "Hacer clips cortos a partir de una imagen."],
+          "ej": "Una agencia crea fondos para el catálogo de un cliente que exige imágenes aptas para uso comercial.",
+          "si": "la imagen es para uso comercial y te preocupan los derechos de autor",
+          "ojo": "También ofrece modelos de otras empresas, con condiciones distintas. Mira cuál estás usando.",
+          "precio": "El plan gratis incluye pocas generaciones. Los planes de pago dan más créditos y calidad."
+        }
+      ]
+    },
+    {
+      "id": "datos", "t": "Analizar datos", "s": "u02",
+      "d": "Ayudan a limpiar tablas, encontrar patrones y explicar los números con gráficas.",
+      "herramientas": [
+        {
+          "id": "excel", "n": "Copilot en Excel", "url": "https://support.microsoft.com/es-es/excel/copilot/get-started-with-copilot-in-excel", "nivel": "Sin código", "gratis": false, "costo": "De pago",
+          "q": "Asistente dentro de Excel que crea fórmulas, tablas y gráficas a partir de lo que le pides.",
+          "para": ["Escribir una fórmula y explicar cómo funciona.", "Limpiar y ordenar una tabla.", "Resumir los datos con gráficas y tablas dinámicas."],
+          "ej": "Le pides las ventas por ciudad y mes, con una gráfica y las tres ciudades que más bajaron.",
+          "si": "tu trabajo está en hojas de cálculo",
+          "ojo": "La función `=COPILOT()` que aparece en algunos tutoriales se retiró en septiembre de 2026. Ahora todo se pide desde el panel de Copilot.",
+          "precio": "Necesita una licencia de Copilot o un plan de Microsoft 365 que lo incluya."
+        },
+        {
+          "id": "power-bi", "n": "Power BI", "url": "https://learn.microsoft.com/es-es/power-bi/fundamentals/power-bi-overview", "nivel": "Algo técnico", "gratis": true, "costo": "Escritorio gratis",
+          "q": "Herramienta de Microsoft para crear tableros con datos de varias fuentes.",
+          "para": ["Unir datos de Excel, bases de datos y otros sistemas.", "Crear tableros que se actualizan solos.", "Pedir a Copilot un informe o la explicación de una cifra."],
+          "ej": "La gerente abre un tablero con las ventas por ciudad y ve qué tiendas no llegan a la meta.",
+          "si": "varias personas necesitan ver los mismos indicadores al día",
+          "ojo": "Copilot no viene con la versión gratis ni con la licencia Pro: la empresa necesita además una capacidad de pago.",
+          "precio": "Power BI Desktop es gratis para crear informes. Para compartirlos hace falta una licencia Pro."
+        },
+        {
+          "id": "julius", "n": "Julius", "url": "https://julius.ai/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Analista de datos con el que conversas: subes un archivo, preguntas y responde con tablas y gráficas.",
+          "para": ["Explorar un archivo de datos sin saber fórmulas.", "Hacer gráficas para un informe.", "Probar un análisis estadístico sencillo."],
+          "ej": "Subes una encuesta de clientes y preguntas qué opinión tienen quienes no volvieron a comprar.",
+          "si": "quieres preguntarle a un archivo sin aprender Excel a fondo",
+          "ojo": "Comprueba el resultado con una cuenta que ya conozcas. Quita los nombres y documentos de identidad antes de subir el archivo.",
+          "precio": "Tiene un plan gratis con pocas consultas. Los planes de pago dan más uso y conexiones."
+        }
+      ]
+    },
+    {
+      "id": "programar", "t": "Programar", "s": "u09",
+      "d": "Escriben, explican y corrigen código. Algunas permiten crear una aplicación sin saber programar.",
+      "herramientas": [
+        {
+          "id": "github-copilot", "n": "GitHub Copilot", "url": "https://docs.github.com/es/copilot/get-started/about-github-copilot", "nivel": "Requiere programar", "gratis": true, "costo": "Plan gratis",
+          "q": "Asistente que sugiere código, responde dudas y hace cambios completos desde tu editor o desde GitHub.",
+          "para": ["Completar código mientras escribes.", "Entender un proyecto que no conoces.", "Escribir pruebas y revisar cambios."],
+          "ej": "Llegas a un proyecto nuevo, le preguntas dónde se calculan los descuentos y te lleva al archivo exacto.",
+          "si": "ya programas y usas VS Code o GitHub",
+          "ojo": "El código que integras es responsabilidad tuya. Léelo y pruébalo antes de aceptarlo.",
+          "precio": "Tiene un plan gratis con límites. Los planes de pago añaden más uso y revisión de cambios."
+        },
+        {
+          "id": "claude-code", "n": "Claude Code", "url": "https://code.claude.com/docs/es/overview", "nivel": "Requiere programar", "gratis": false, "costo": "De pago",
+          "q": "Agente de Anthropic que lee tu proyecto, edita archivos y ejecuta comandos para completar una tarea.",
+          "para": ["Añadir una función que toca varios archivos.", "Buscar la causa de un error y corregirlo.", "Automatizar tareas de mantenimiento."],
+          "ej": "Le pides que actualice una librería; cambia los archivos afectados, ejecuta las pruebas y te muestra las diferencias.",
+          "si": "quieres delegar tareas completas y revisar el resultado",
+          "ojo": "Puede ejecutar comandos en tu equipo. Lee lo que pide antes de aprobarlo y guarda tu trabajo con Git.",
+          "precio": "Viene con los planes de pago de Claude. También se puede pagar por uso con la API."
+        },
+        {
+          "id": "grok-build", "n": "Grok Build", "antes": "Cursor", "url": "https://grok.com/product/build", "nivel": "Requiere programar", "gratis": true, "costo": "Plan gratis",
+          "q": "Editor de código con agentes de IA integrados. Hasta noviembre de 2026 se llamaba Cursor.",
+          "para": ["Escribir y editar código con instrucciones en lenguaje natural.", "Pedir cambios en varios archivos a la vez.", "Tener varios agentes trabajando en tareas distintas."],
+          "ej": "Seleccionas un formulario, pides que valide el correo y el teléfono, y revisas los cambios línea por línea.",
+          "si": "prefieres un editor pensado para trabajar con IA",
+          "ojo": "Cambió de nombre y de planes a finales de 2026. Muchos tutoriales todavía lo llaman Cursor.",
+          "precio": "Tiene un plan gratis con uso limitado. Revisa los planes actuales antes de pagar."
+        },
+        {
+          "id": "lovable", "n": "Lovable", "url": "https://lovable.dev/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Crea aplicaciones web conversando: describes lo que quieres y ves el resultado al instante.",
+          "para": ["Hacer una herramienta interna sencilla.", "Publicar la primera versión de una idea.", "Mostrar un sistema antes de contratar su desarrollo."],
+          "ej": "Un taller crea una página donde sus clientes consultan si la reparación ya está lista.",
+          "si": "no programas y quieres una aplicación que funcione",
+          "ojo": "Antes de guardar datos de clientes, pide a alguien técnico que revise los permisos. En los planes Free y Pro, tus datos pueden usarse para entrenar si no lo desactivas.",
+          "precio": "El plan gratis trae pocos créditos al día. Usar tu propio dominio es de pago."
+        }
+      ]
+    },
+    {
+      "id": "video", "t": "Voz y video", "s": "u11",
+      "d": "Crean locuciones, videos con presentador y clips sin cámara ni estudio.",
+      "herramientas": [
+        {
+          "id": "elevenlabs", "n": "ElevenLabs", "url": "https://elevenlabs.io/es", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Convierte texto en voz muy natural, dobla videos a otros idiomas y clona voces.",
+          "para": ["Poner voz a un video o a un curso.", "Doblar un video a otro idioma.", "Crear la voz de un asistente telefónico."],
+          "ej": "Una empresa dobla al portugués el video de bienvenida que grabó en español.",
+          "si": "necesitas una locución y no tienes quien la grabe",
+          "ojo": "El plan gratis no permite uso comercial. Clonar la voz de otra persona exige su permiso explícito.",
+          "precio": "Tiene un plan gratis para probar. El uso comercial y la clonación de voz son de pago."
+        },
+        {
+          "id": "synthesia", "n": "Synthesia", "url": "https://www.synthesia.io/", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Crea videos con presentadores virtuales a partir de un guion, en más de 140 idiomas.",
+          "para": ["Hacer videos de capacitación.", "Actualizar un video cambiando solo el texto.", "Publicar la misma explicación en varios idiomas."],
+          "ej": "Cambia una norma de seguridad laboral: corriges el guion y tienes el video nuevo sin volver a grabar.",
+          "si": "haces videos de capacitación que cambian a menudo",
+          "ojo": "Aclara que el presentador es virtual. Quien mira el video tiene derecho a saberlo.",
+          "precio": "El plan gratis permite pocos minutos de video al mes."
+        },
+        {
+          "id": "runway", "n": "Runway", "url": "https://runway.com/", "nivel": "Sin código", "gratis": true, "costo": "Prueba gratis",
+          "q": "Genera y edita clips de video a partir de un texto o de una imagen.",
+          "para": ["Crear clips para anuncios y redes.", "Dar movimiento a una foto de producto.", "Mostrar cómo se vería una escena antes de grabarla."],
+          "ej": "Una marca de café anima la foto de su empaque para un anuncio de cinco segundos.",
+          "si": "necesitas clips creativos y cortos",
+          "ojo": "Cada segundo gasta créditos, y los gratis alcanzan para uno o dos clips. Si un tutorial recomienda Sora, de OpenAI, ten en cuenta que cerró en 2026.",
+          "precio": "El plan gratis da créditos una sola vez. Después hay que pagar."
+        }
+      ]
+    },
+    {
+      "id": "clientes", "t": "Clientes", "s": "u08",
+      "d": "Ordenan los contactos, preparan cada conversación y responden las preguntas que se repiten.",
+      "herramientas": [
+        {
+          "id": "hubspot", "n": "HubSpot", "url": "https://www.hubspot.es/products/crm", "nivel": "Sin código", "gratis": true, "costo": "Plan gratis",
+          "q": "Sistema para gestionar clientes (CRM) con un asistente de IA llamado Breeze.",
+          "para": ["Guardar los contactos y seguir cada venta.", "Resumir la historia de un cliente antes de llamarlo.", "Redactar correos de seguimiento."],
+          "ej": "Antes de una llamada, el asistente resume las compras del cliente, su última queja y lo que quedó pendiente.",
+          "si": "llevas a tus clientes en una hoja de cálculo que ya no alcanza",
+          "ojo": "Guardas datos personales. Pide permiso a tus clientes y limita quién puede verlos.",
+          "precio": "El CRM es gratis e incluye el asistente. El agente que atiende a clientes es de pago."
+        },
+        {
+          "id": "fin", "n": "Fin", "url": "https://fin.ai/", "nivel": "Sin código", "gratis": false, "costo": "De pago",
+          "q": "Agente de Intercom que responde a los clientes con la información de tu empresa.",
+          "para": ["Responder preguntas frecuentes a cualquier hora.", "Atender en varios idiomas.", "Pasar los casos difíciles a una persona."],
+          "ej": "A las dos de la mañana alguien pregunta cómo cambiar una talla. Fin le explica los pasos y, si no basta, deja el caso al equipo.",
+          "si": "recibes muchas preguntas repetidas",
+          "ojo": "Deja siempre una forma fácil de hablar con una persona y revisa cada semana lo que respondió.",
+          "precio": "Se cobra por cada caso resuelto, además del plan de la plataforma de atención."
+        }
+      ]
+    }
+  ]
+}

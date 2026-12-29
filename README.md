@@ -12,6 +12,7 @@ Plataforma para aprender inteligencia artificial paso a paso, con lecciones cort
 - XP, niveles, racha, misiones diarias y logros.
 - **Go, un robot copiloto en 3D** que sigue el cursor y reacciona a tus respuestas.
 - **Un planeta 3D por sector**, generado con WebGL, y **61 ilustraciones animadas** que explican los conceptos.
+- **36 herramientas de IA para el trabajo** (n8n, Power Automate, ChatGPT, Power BI…), ordenadas por uso: para qué sirve cada una, un ejemplo, cuándo elegirla, cuánto cuesta y qué cuidar.
 - Glosario con buscador y una guía por sector con fuentes para profundizar.
 
 ## La ruta
@@ -73,6 +74,7 @@ contenido/
   indice.json           orden de los sectores
   sectores/*.json       lecciones, desafíos y fuentes
   glosario.json
+  herramientas.json     fichas de herramientas de IA, agrupadas por uso
 herramientas/
   validar_contenido.py  revisa el formato del contenido
 ```
@@ -97,6 +99,8 @@ Cada sector es un archivo JSON con 4 lecciones y un desafío (`jefe`). Los pasos
 
 `x` es la explicación que aparece al responder. En los textos se admite `**negrita**` y `` `código` ``.
 
+Las fichas de `contenido/herramientas.json` llevan `n` (nombre), `antes` (nombre anterior, opcional), `q` (qué es), `para` (3 usos), `ej` (ejemplo), `si` (completa «Elígela si…»), `ojo` (qué cuidar), `costo`, `precio`, `gratis`, `nivel` y `url`. Estos productos cambian a menudo: al revisarlos, actualiza también la fecha de `revisado`.
+
 Después de editar:
 
 ```
@@ -104,7 +108,7 @@ python herramientas/validar_contenido.py
 python herramientas/validar_contenido.py --enlaces
 ```
 
-La segunda opción también comprueba que las fuentes respondan.
+La segunda opción también comprueba que las fuentes y los sitios oficiales respondan.
 
 ## Gráficos y rendimiento
 

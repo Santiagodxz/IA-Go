@@ -11,15 +11,16 @@ import { vistaSector } from './vistas/sector.js';
 import { vistaLeccion, vistaJefe, vistaRepasar } from './vistas/leccion.js';
 import { vistaRepaso } from './vistas/repaso.js';
 import { vistaLaboratorio } from './vistas/laboratorio.js';
+import { vistaHerramientas } from './vistas/herramientas.js';
 import { vistaGlosario } from './vistas/glosario.js';
 import { vistaPerfil } from './vistas/perfil.js';
 
 const RUTAS = {
   '': () => (Object.keys(estado.lecciones).length || Object.keys(estado.jefes).length ? vistaMapa() : vistaInicio()),
   mapa: vistaMapa, sector: vistaSector, leccion: vistaLeccion, jefe: vistaJefe, repasar: vistaRepasar,
-  repaso: vistaRepaso, laboratorio: vistaLaboratorio, glosario: vistaGlosario, perfil: vistaPerfil,
+  repaso: vistaRepaso, laboratorio: vistaLaboratorio, herramientas: vistaHerramientas, glosario: vistaGlosario, perfil: vistaPerfil,
 };
-const NAV = [['mapa', 'Mapa', 'mapa'], ['repaso', 'Repaso', 'repaso'], ['laboratorio', 'Laboratorio', 'lab'], ['glosario', 'Glosario', 'glosario'], ['perfil', 'Perfil', 'perfil']];
+const NAV = [['mapa', 'Mapa', 'mapa'], ['repaso', 'Repaso', 'repaso'], ['laboratorio', 'Laboratorio', 'lab'], ['herramientas', 'Herramientas', 'herramientas'], ['glosario', 'Glosario', 'glosario'], ['perfil', 'Perfil', 'perfil']];
 
 const app = document.getElementById('app');
 let limpiar = null;
@@ -28,7 +29,7 @@ function navegacion(activa) {
   const pendientes = vencidas().length;
   return h('nav', { class: 'nav', 'aria-label': 'Principal' },
     h('a', { class: 'marca', href: '#/mapa', 'aria-label': 'IA-Go, ir al mapa' }, mascota('normal', 'busto'), h('span', null, 'IA-Go')),
-    h('ul', null, NAV.map(([ruta, nombre, ic]) => h('li', null, h('a', { href: `#/${ruta}`, 'aria-current': ruta === activa ? 'page' : null }, icono(ic), h('span', null, nombre),
+    h('ul', null, NAV.map(([ruta, nombre, ic]) => h('li', { class: ruta === 'perfil' && 'nav-ancho' }, h('a', { href: `#/${ruta}`, 'aria-current': ruta === activa ? 'page' : null }, icono(ic), h('span', null, nombre),
       ruta === 'repaso' && pendientes > 0 && h('b', { class: 'nav-aviso', 'aria-label': plural(pendientes, 'pregunta pendiente', 'preguntas pendientes') }, pendientes))))));
 }
 
@@ -36,7 +37,7 @@ function tablero() {
   const n = nivel(), r = racha(), nucleos = Object.keys(estado.jefes).length;
   const dato = (clase, ic, valor, texto) => h('li', { class: clase, title: texto }, icono(ic), h('b', null, valor), h('span', { class: 'solo-lector' }, texto));
   return h('header', { class: 'tablero' },
-    h('a', { class: 'tablero-nivel', href: '#/perfil', 'aria-label': `Nivel ${n.n}, ${n.rango}. Faltan ${n.faltan} XP para el siguiente` },
+    h('a', { class: 'tablero-nivel', href: '#/perfil', 'aria-label': `Tu perfil. Nivel ${n.n}, ${n.rango}. Faltan ${n.faltan} XP para el siguiente` }, icono('perfil'),
       h('b', null, `Nivel ${n.n}`), h('span', { class: 'riel' }, h('i', { style: `width:${n.avance * 100}%` }))),
     h('ul', null,
       dato(r ? 'es-racha' : 'es-racha apagada', 'racha', r, r === 1 ? 'día de racha' : 'días de racha'),

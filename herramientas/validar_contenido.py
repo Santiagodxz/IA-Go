@@ -22,7 +22,9 @@ CAMPOS = {
 OPCIONALES = {"teoria": {"clave", "fig"}, "completa": {"e", "codigo"}}
 LABS = set(re.findall(r"\{ id: '(\w+)', nombre:", (RAIZ / "js" / "laboratorios.js").read_text(encoding="utf-8")))
 ESCENAS = set(re.findall(r"^  (\w+): \(\) =>", (RAIZ / "js" / "escenas.js").read_text(encoding="utf-8"), re.M))
-errores = []
+CAMPOS_HERRAMIENTA = {"id", "n", "url", "nivel", "gratis", "costo", "q", "para", "ej", "si", "ojo", "precio"}
+NIVELES = {"Sin código", "Algo técnico", "Requiere programar"}
+errores, avisos = [], []
 
 
 def leer(ruta):
@@ -59,15 +61,36 @@ def revisar_paso(donde, paso):
     return None
 
 
+def revisar_herramientas(usos, sectores):
+    ids = [u["id"] for u in usos] + [t["id"] for u in usos for t in u["herramientas"]]
+    for repetido in {i for i in ids if ids.count(i) > 1}:
+        errores.append(f"herramientas: id repetido «{repetido}»")
+    for uso in usos:
+        for t in uso["herramientas"]:
+            donde = f"herramienta «{t.get('n', '?')}»"
+            if falta := CAMPOS_HERRAMIENTA - set(t):
+                errores.append(f"{donde}: faltan {sorted(falta)}")
+            if sobra := set(t) - CAMPOS_HERRAMIENTA - {"antes", "s"}:
+                errores.append(f"{donde}: sobran {sorted(sobra)}")
+            if t.get("s", uso["s"]) not in sectores:
+                errores.append(f"{donde}: sector inexistente")
+            if t.get("nivel") not in NIVELES:
+                errores.append(f"{donde}: nivel desconocido «{t.get('nivel')}»")
+            if len(t.get("para", [])) != 3:
+                errores.append(f"{donde}: lleva 3 usos en «para»")
+
+
 def revisar_enlace(fuente):
-    sector, url = fuente
+    origen, url = fuente
     try:
         pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         urllib.request.urlopen(pedido, timeout=15).close()
     except urllib.error.HTTPError as e:
-        return f"{sector}: {url} respondió {e.code}"
+        if e.code == 403:   # muchos sitios rechazan programas, pero abren bien en el navegador
+            return avisos.append(f"{origen}: {url} no admite comprobación automática, ábrelo a mano")
+        return f"{origen}: {url} respondió {e.code}"
     except OSError as e:
-        return f"{sector}: {url} no responde ({e})"
+        return f"{origen}: {url} no responde ({e})"
     return None
 
 
@@ -97,11 +120,16 @@ def main():
     for g in terminos:
         if g["s"] not in ids:
             errores.append(f"glosario «{g['t']}»: sector inexistente")
+    usos = leer("herramientas.json")["usos"]
+    revisar_herramientas(usos, ids)
     if "--enlaces" in sys.argv:
         fuentes = [(s["id"], f["url"]) for s in sectores for f in s["fuentes"]]
+        fuentes += [(t["n"], t["url"]) for u in usos for t in u["herramientas"]]
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as grupo:
             errores.extend(e for e in grupo.map(revisar_enlace, fuentes) if e)
-    print(f"{len(sectores)} sectores, {sum(len(s['lecciones']) for s in sectores)} lecciones, {pasos} pasos, {preguntas} preguntas, {len(terminos)} términos")
+    print(f"{len(sectores)} sectores, {sum(len(s['lecciones']) for s in sectores)} lecciones, {pasos} pasos, {preguntas} preguntas, {len(terminos)} términos, {sum(len(u['herramientas']) for u in usos)} herramientas")
+    for a in avisos:
+        print("  AVISO", a)
     for e in errores:
         print("  ERROR", e)
     return 1 if errores else 0
