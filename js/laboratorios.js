@@ -105,12 +105,18 @@ function neurona({ alLograr, libre }) {
   const dibujo = h('div', { class: 'neu-dibujo' }), tabla = h('div', { class: 'fig-tabla' }), estado = lectura();
   const activa = ([x1, x2]) => (w1 * x1 + w2 * x2 + b > 0 ? 1 : 0);
   function pintar() {
-    const trazo = (w, y) => `<path d="M58 ${y}L170 90" stroke="${w >= 0 ? '#5BE49B' : '#FF7A6B'}" stroke-width="${2 + Math.abs(w) * 5}" stroke-linecap="round"/>`;
-    dibujo.replaceChildren(svg(`<svg viewBox="0 0 320 180" role="img" aria-label="Neurona con dos entradas y una salida">
-      ${trazo(w1, 45)}${trazo(w2, 135)}<path d="M200 90h70" stroke="#8DEBFF" stroke-width="4"/>
-      <g fill="#0F4352" stroke="#8DEBFF" stroke-width="3"><circle cx="45" cy="45" r="24"/><circle cx="45" cy="135" r="24"/><circle cx="185" cy="90" r="36"/></g>
-      <g fill="#ECFBFF" font-family="Tektur" font-size="17" text-anchor="middle"><text x="45" y="51">x₁</text><text x="45" y="141">x₂</text><text x="185" y="86">Σ + b</text><text x="185" y="106" font-size="14">${num(b, 1)}</text>
-      <text x="112" y="50" font-size="14">${num(w1, 1)}</text><text x="112" y="144" font-size="14">${num(w2, 1)}</text><text x="290" y="96">ŷ</text></g></svg>`));
+    // Verde y continuo suma; rojo y a trazos largos resta. El grosor es el tamaño del peso.
+    const trazo = (w, y) => { const d = `M66 ${y}L150 90`, tono = w >= 0 ? '#4DFFA1' : '#FF6F7D', g = 2 + Math.abs(w) * 5; return `<path d="${d}" stroke="${tono}" stroke-width="${g + 8}" opacity=".16" stroke-linecap="round"/><path d="${d}" stroke="${tono}" stroke-width="${g}" stroke-linecap="round" ${w < 0 ? 'stroke-dasharray="12 9"' : ''}/><path class="fluye lento" d="${d}" stroke="#fff" stroke-width="2" opacity=".7"/>`; };
+    const nodo = (x, y, r, id) => `<circle cx="${x}" cy="${y}" r="${r + 9}" fill="url(#neuHalo)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})" stroke="#6EEEFF" stroke-width="2.500"/><ellipse cx="${x}" cy="${y - r * 0.5}" rx="${r * 0.6}" ry="${r * 0.26}" fill="#fff" opacity=".16"/>`;
+    const signo = (w) => (w > 0 ? '+' : '') + num(w, 1);
+    dibujo.replaceChildren(svg(`<svg viewBox="0 0 320 184" role="img" aria-label="Neurona con dos entradas y una salida. Peso 1: ${num(w1, 1)}. Peso 2: ${num(w2, 1)}. Sesgo: ${num(b, 1)}">
+      <defs><radialGradient id="neuHalo"><stop offset=".5" stop-color="#6EEEFF" stop-opacity=".4"/><stop offset="1" stop-color="#6EEEFF" stop-opacity="0"/></radialGradient>
+        <linearGradient id="neuNodo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08222C"/><stop offset="1" stop-color="#02080D"/></linearGradient>
+        <radialGradient id="neuSoma" cy=".4"><stop offset="0" stop-color="#0B2F3C"/><stop offset="1" stop-color="#02080D"/></radialGradient></defs>
+      ${trazo(w1, 45)}${trazo(w2, 139)}<path d="M222 90h48" stroke="#6EEEFF" stroke-width="4"/><path class="fluye lento" d="M222 90h48" stroke="#fff" stroke-width="2"/><path d="M278 90l-12-7v14z" fill="#6EEEFF"/>
+      ${nodo(43, 45, 23, 'neuNodo')}${nodo(43, 139, 23, 'neuNodo')}${nodo(186, 90, 37, 'neuSoma')}
+      <g fill="#EAFCFF" font-family="Lexend" font-weight="500" font-size="17" text-anchor="middle"><text x="43" y="51">x₁</text><text x="43" y="145">x₂</text><text x="186" y="86">Σ + b</text><text x="186" y="107" font-size="15">b = ${num(b, 1)}</text><text x="296" y="96" font-size="19">ŷ</text>
+        <g font-size="16" stroke="#010409" stroke-width="5" paint-order="stroke" stroke-linejoin="round"><text x="116" y="52">${signo(w1)}</text><text x="116" y="146">${signo(w2)}</text></g></g></svg>`));
     const objetivo = COMPUERTAS[meta], aciertos = CASOS.filter((c, i) => activa(c) === objetivo[i]).length;
     tabla.replaceChildren(h('table', null, h('thead', null, h('tr', null, ['x₁', 'x₂', 'Suma', 'Sale', 'Debe salir'].map((c) => h('th', { scope: 'col' }, c)))),
       h('tbody', null, CASOS.map((c, i) => h('tr', { class: activa(c) === objetivo[i] ? 'bien' : 'mal' }, [c[0], c[1], num(w1 * c[0] + w2 * c[1] + b, 1), activa(c), objetivo[i]].map((v) => h('td', null, v)))))));
@@ -131,13 +137,22 @@ function descenso({ alLograr }) {
   const INICIO = -4.6, error = (x) => x * x / 2;
   let tasa = 0.1, camino = [INICIO];
   const dibujo = h('div', { class: 'neu-dibujo' }), estado = lectura();
-  const X = (x) => 160 + x * 30, Y = (x) => 168 - error(x) * 11.5;
+  const X = (x) => 172 + x * 27, Y = (x) => 166 - error(x) * 11.2;
   function pintar() {
-    const curva = Array.from({ length: 61 }, (_, i) => -5 + i / 6).map((x, i) => `${i ? 'L' : 'M'}${X(x)} ${Y(x)}`).join('');
-    const vistos = camino.slice(-12).map((x) => limitar(x, -5.2, 5.2));
-    dibujo.replaceChildren(svg(`<svg viewBox="0 0 320 190" role="img" aria-label="Curva de error con la posición actual"><path d="${curva}" fill="none" stroke="#1D5E70" stroke-width="5"/>
-      <path d="${vistos.map((x, i) => `${i ? 'L' : 'M'}${X(x)} ${Y(x)}`).join('')}" fill="none" stroke="#FFC53D" stroke-width="2" stroke-dasharray="4 5"/>
-      ${vistos.map((x, i) => `<circle cx="${X(x)}" cy="${Y(x)}" r="${i === vistos.length - 1 ? 9 : 4}" fill="${i === vistos.length - 1 ? '#FFC53D' : '#8DEBFF'}"/>`).join('')}</svg>`));
+    const curva = Array.from({ length: 61 }, (_, i) => -5 + i / 6).map((x, i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(x).toFixed(1)}`).join('');
+    const vistos = camino.slice(-12).map((x) => limitar(x, -5.2, 5.2)), aqui = vistos.at(-1), n = vistos.length;
+    // Tangente en el punto actual: su inclinación es el gradiente.
+    const largo = 34 / Math.hypot(27, aqui * 11.2), dx = largo * 27, dy = largo * aqui * 11.2;
+    dibujo.replaceChildren(svg(`<svg viewBox="0 0 340 208" role="img" aria-label="Curva de error con la posición actual. Error ${num(error(camino.at(-1)), 3)}">
+      <defs><linearGradient id="desArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6F7D" stop-opacity=".4"/><stop offset=".55" stop-color="#FFA23F" stop-opacity=".16"/><stop offset="1" stop-color="#4DFFA1" stop-opacity=".3"/></linearGradient>
+        <linearGradient id="desTrazo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6F7D"/><stop offset=".6" stop-color="#FFA23F"/><stop offset="1" stop-color="#4DFFA1"/></linearGradient>
+        <radialGradient id="desBola" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#FFA23F"/><stop offset="1" stop-color="#B25E00"/></radialGradient></defs>
+      <path d="M26 14V180H330" fill="none" stroke="#17475A" stroke-width="1.500"/><path d="${curva}L${X(5)} 180L${X(-5)} 180z" fill="url(#desArea)"/><path d="${curva}" fill="none" stroke="url(#desTrazo)" stroke-width="3.500" stroke-linecap="round"/>
+      <path d="M${X(0)} 168v12" stroke="#4DFFA1" stroke-width="2"/><g fill="#9DC0CB" font-family="Lexend" font-size="13"><text x="${X(0)}" y="199" text-anchor="middle">mínimo</text><text x="330" y="199" text-anchor="end">parámetro</text><text x="20" y="104" text-anchor="middle" transform="rotate(-90 20 104)">error</text></g>
+      <path d="${vistos.map((x, i) => `${i ? 'L' : 'M'}${X(x)} ${Y(x)}`).join('')}" fill="none" stroke="#EAFCFF" stroke-width="1.500" stroke-dasharray="3 5"/>
+      ${vistos.slice(0, -1).map((x, i) => `<circle cx="${X(x)}" cy="${Y(x)}" r="4.500" fill="#6EEEFF" stroke="#010409" stroke-width="2" opacity="${(0.35 + 0.65 * i / n).toFixed(2)}"/>`).join('')}
+      <path d="M${(X(aqui) - dx).toFixed(1)} ${(Y(aqui) - dy).toFixed(1)}L${(X(aqui) + dx).toFixed(1)} ${(Y(aqui) + dy).toFixed(1)}" stroke="#EAFCFF" stroke-width="2.500" stroke-linecap="round"/>
+      <circle cx="${X(aqui)}" cy="${Y(aqui)}" r="18" fill="#FFA23F" opacity=".2"/><circle cx="${X(aqui)}" cy="${Y(aqui)}" r="10" fill="url(#desBola)" stroke="#010409" stroke-width="2"/></svg>`));
     const x = camino.at(-1), pasos = camino.length - 1;
     const e = error(x);
     estado.textContent = Math.abs(x) > 5.2 ? `Paso ${pasos}: ¡divergió! Los pasos son tan grandes que el error crece. Reinicia con una tasa menor.`
@@ -162,7 +177,7 @@ function umbral({ alLograr }) {
   const nube = h('div', { class: 'umb-nube' }), celdas = h('div', { class: 'umb-matriz' }), estado = lectura();
   function pintar() {
     const m = matriz(u);
-    nube.replaceChildren(h('i', { class: 'umb-linea', style: `left:${u * 100}%` }),
+    nube.replaceChildren(h('span', { class: 'umb-zona', style: `left:${u * 100}%` }), h('span', { class: 'umb-rotulo f', style: `right:${100 - u * 100}%` }, u > 0.22 && 'entrega'), h('span', { class: 'umb-rotulo', style: `left:${u * 100}%` }, u < 0.8 && 'bloquea'), h('i', { class: 'umb-linea', style: `left:${u * 100}%` }),
       ...SPAM.map((p) => h('span', { class: 'umb-punto spam', style: `left:${p * 100}%` })), ...NORMAL.map((p) => h('span', { class: 'umb-punto', style: `left:${p * 100}%` })));
     celdas.replaceChildren(...[['Spam detectado', m.vp, 'bien'], ['Spam que se coló', m.fn, 'mal'], ['Normal bloqueado', m.fp, 'mal'], ['Normal entregado', m.vn, 'bien']].map(([t, v, c]) => h('div', { class: c }, h('b', null, v), h('span', null, t))));
     estado.textContent = `Precisión ${pct(m.precision)}. Exhaustividad (recall) ${pct(m.recall)}.`;
@@ -216,9 +231,14 @@ function vectores({ alLograr }) {
     const a = grados * Math.PI / 180, yo = [Math.cos(a), Math.sin(a)];
     const cercanas = PALABRAS.map(([n, x, y]) => ({ n, x, y, s: coseno(yo, [x, y]) })).sort((p, q) => q.s - p.s);
     const [fx, fy] = P(yo[0] * 0.9, yo[1] * 0.9);
-    dibujo.replaceChildren(svg(`<svg viewBox="0 0 320 320" role="img" aria-label="Mapa de palabras y tu vector"><circle cx="160" cy="160" r="150" fill="#052833" stroke="#1D5E70" stroke-width="2"/><path d="M10 160h300M160 10v300" stroke="#1D5E70" stroke-width="1.500"/>
-      ${cercanas.map(({ n, x, y, s }) => { const [px, py] = P(x, y); return `<path d="M160 160L${px} ${py}" stroke="#8DEBFF" stroke-width="1.500" opacity="${limitar(s, 0.08, 1)}"/><circle cx="${px}" cy="${py}" r="6" fill="#8DEBFF" opacity="${limitar(s, 0.35, 1)}"/><text x="${px}" y="${py + (y > 0 ? -12 : 21)}" fill="#ECFBFF" font-family="Lexend" font-size="13" text-anchor="middle">${n}</text>`; }).join('')}
-      <path d="M160 160L${fx} ${fy}" stroke="#FFC53D" stroke-width="6" stroke-linecap="round"/><circle cx="${fx}" cy="${fy}" r="12" fill="#FFC53D"/></svg>`));
+    const claro = new Set(cercanas.slice(0, 3).map((c) => c.n));
+    dibujo.replaceChildren(svg(`<svg viewBox="-36 0 392 320" role="img" aria-label="Mapa de palabras y tu vector. La más cercana es ${cercanas[0].n}">
+      <defs><radialGradient id="vecFondo"><stop offset="0" stop-color="#06202A"/><stop offset="1" stop-color="#010409"/></radialGradient><radialGradient id="vecPunta" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#FFA23F"/><stop offset="1" stop-color="#B25E00"/></radialGradient>
+        <radialGradient id="vecHaz" gradientUnits="userSpaceOnUse" cx="160" cy="160" r="150"><stop offset="0" stop-color="#FFA23F" stop-opacity=".45"/><stop offset="1" stop-color="#FFA23F" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="160" cy="160" r="152" fill="url(#vecFondo)" stroke="#35809A" stroke-width="2"/><g fill="none" stroke="#17475A"><circle cx="160" cy="160" r="50"/><circle cx="160" cy="160" r="100"/><path d="M8 160h304M160 8v304"/></g>
+      <path d="M160 160L${(160 + 150 * Math.cos(a - 0.318)).toFixed(1)} ${(160 - 150 * Math.sin(a - 0.318)).toFixed(1)}A150 150 0 0 0 ${(160 + 150 * Math.cos(a + 0.318)).toFixed(1)} ${(160 - 150 * Math.sin(a + 0.318)).toFixed(1)}z" fill="url(#vecHaz)"/>
+      ${cercanas.map(({ n, x, y, s }) => { const [px, py] = P(x, y), viva = claro.has(n), lado = x > 0 ? 1 : x < -0.3 ? -1 : 0; return `<path d="M160 160L${px} ${py}" stroke="#6EEEFF" stroke-width="${viva ? 2.500 : 1.500}" opacity="${limitar(s, 0.1, 1).toFixed(2)}"/>${viva ? `<circle cx="${px}" cy="${py}" r="13" fill="#6EEEFF" opacity=".22"/>` : ''}<circle cx="${px}" cy="${py}" r="6.500" fill="${viva ? '#6EEEFF' : '#4596AB'}" stroke="#010409" stroke-width="2"/><text x="${px + lado * 14}" y="${py + (lado ? 5 : 23)}" fill="${viva ? '#EAFCFF' : '#9DC0CB'}" font-family="Lexend" font-weight="${viva ? 600 : 400}" font-size="13.500" text-anchor="${['end', 'middle', 'start'][lado + 1]}" stroke="#010409" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${n}</text>`; }).join('')}
+      <path d="M160 160L${fx} ${fy}" stroke="#FFA23F" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="160" r="6" fill="#EAFCFF"/><circle cx="${fx}" cy="${fy}" r="20" fill="#FFA23F" opacity=".22"/><circle cx="${fx}" cy="${fy}" r="12.500" fill="url(#vecPunta)" stroke="#010409" stroke-width="2"/></svg>`));
     lista.replaceChildren(...cercanas.slice(0, 5).map((c) => h('li', null, h('span', null, c.n), h('span', { class: 'fig-riel' }, h('i', { style: `width:${Math.max(0, c.s) * 100}%` })), h('b', null, num(c.s)))));
     if (cercanas.find((c) => c.n === 'canción').s > 0.95) alLograr();
   }
@@ -231,7 +251,7 @@ function vectores({ alLograr }) {
   dibujo.addEventListener('pointerdown', (ev) => { dibujo.setPointerCapture(ev.pointerId); apuntar(ev); });
   dibujo.addEventListener('pointermove', (ev) => { if (ev.buttons) apuntar(ev); });
   pintar();
-  return [h('p', { class: 'lab-frase' }, 'Arrastra la flecha amarilla. La lista ordena las palabras por similitud coseno.'), dibujo, mando, lista,
+  return [h('p', { class: 'lab-frase' }, 'Arrastra la flecha naranja. Dentro del haz, la similitud supera 0,95.'), dibujo, mando, lista,
     h('p', { class: 'lab-nota' }, 'Aquí hay 2 dimensiones para poder dibujarlo. Un embedding real suele tener cientos o miles.')];
 }
 

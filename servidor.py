@@ -36,9 +36,14 @@ class Manejador(http.server.SimpleHTTPRequestHandler):
             super().log_message(formato, *args)
 
 
+class Servidor(http.server.ThreadingHTTPServer):
+    # La cola por defecto es de 5: con varias pestañas a la vez se rechazaban archivos.
+    request_queue_size = 128
+
+
 if __name__ == "__main__":
     url = f"http://localhost:{PUERTO}"
-    with http.server.ThreadingHTTPServer(("127.0.0.1", PUERTO), Manejador) as servidor:
+    with Servidor(("127.0.0.1", PUERTO), Manejador) as servidor:
         print(f"IA-Go en {url}  (Ctrl+C para salir)")
         if "--sin-navegador" not in sys.argv:
             webbrowser.open(url)

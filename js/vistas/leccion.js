@@ -1,10 +1,11 @@
 // Reproductor de lecciones, desafíos y repasos.
-import { h, rico, barajar, plural } from '../util.js';
+import { h, rico, barajar, plural, menosMovimiento } from '../util.js';
 import { icono } from '../iconos.js';
 import { mascota } from '../mascota.js';
 import { planeta } from '../planetas.js';
 import { sonar } from '../sonido.js';
-import { hipervelocidad } from '../estrellas.js';
+import { acelerar, estallido, iluminar } from '../cuadricula.js';
+import { nucleo, crearGuardian } from '../reliquias.js';
 import { figura } from '../figuras.js';
 import { crearEjercicio, CONSIGNA } from '../ejercicios.js';
 import { LABS } from '../laboratorios.js';
@@ -16,26 +17,27 @@ const VIDAS = 3;
 
 /**
  * modo: 'leccion' (lo fallado vuelve al final), 'jefe' (3 escudos) o 'repaso'.
- * alTerminar({ aciertos, total, fallos }) devuelve el nodo con el resultado.
+ * alTerminar({ aciertos, total, fallos, saltados }) devuelve el nodo con el resultado.
  */
-function reproductor({ pasos, modo, color, motivo, nombre, salida = '#/mapa', alTerminar }) {
+function reproductor({ pasos, modo, color, motivo, nombre, salida = '#/mapa', gana = color, alTerminar }) {
   const total = pasos.length, preguntas = pasos.filter(({ paso }) => paso.t !== 'teoria' && paso.t !== 'lab').length;
-  const cola = [...pasos], fallados = new Set();
+  const cola = [...pasos], fallados = new Set(), saltados = new Set();
   let hechos = 0, escudos = VIDAS, racha = 0, ejercicio = null, fase = 'ver', terminado = false;
 
   const celdas = pasos.map(() => h('i'));
   const barra = h('div', { class: 'avance', role: 'progressbar', 'aria-label': 'Avance', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': '0' }, celdas);
   const vidas = modo === 'jefe' && h('div', { class: 'escudos', role: 'img' });
+  const guardian = modo === 'jefe' && crearGuardian({ color, total, nombre });
   const zona = h('div', { class: 'paso' });
   const aviso = h('div', { class: 'respuesta', role: 'status' });
   const principal = h('button', { class: 'boton grande', type: 'button', onclick: avanzar }, 'Continuar');
-  const saltar = h('button', { class: 'boton fantasma', type: 'button', onclick: () => { hechos++; siguiente(); } }, 'Saltar reto');
+  const saltar = h('button', { class: 'boton fantasma', type: 'button', onclick: () => { saltados.add(cola.shift().paso.lab); hechos++; siguiente(); } }, 'Saltar reto');
   const pie = h('footer', { class: 'leccion-pie' }, h('div', null, aviso, h('div', { class: 'leccion-botones' }, saltar, principal)));
   const dialogo = h('dialog', { class: 'dialogo' }, mascota('ups'), h('h2', null, '¿Salir ahora?'), h('p', null, 'Perderás el avance de esta sesión.'),
     h('div', null, h('button', { class: 'boton', type: 'button', onclick: () => dialogo.close() }, 'Seguir aquí'), h('button', { class: 'boton fantasma', type: 'button', onclick: () => { location.hash = salida; } }, 'Salir')));
-  const el = h('div', { class: `leccion modo-${modo}`, style: `--c:${color}` }, planeta(motivo, color, 'leccion-planeta'),
+  const el = h('div', { class: `leccion modo-${modo}`, style: `--c:${color}` }, planeta(motivo, color, 'leccion-planeta', { fijo: innerWidth < 1024 }),
     h('header', { class: 'leccion-cab' }, h('button', { class: 'boton-icono', type: 'button', 'aria-label': 'Salir', onclick: () => (hechos && !terminado ? dialogo.showModal() : (location.hash = salida)) }, icono('cerrar')), barra, vidas),
-    h('main', null, zona), pie, dialogo);
+    h('main', null, guardian && guardian.el, zona), pie, dialogo);
 
   function pintarVidas() {
     if (!vidas) return;
@@ -77,6 +79,7 @@ function reproductor({ pasos, modo, color, motivo, nombre, salida = '#/mapa', al
     const actual = cola.shift(), { paso, id } = actual;
     const { ok, solucion } = ejercicio.corregir();
     fase = 'continuar'; saltar.hidden = true;
+    if (guardian) guardian.resolver(ok);
     if (ok) {
       racha++; hechos++; sonar('bien');
       if (modo === 'repaso' && !fallados.has(id)) anotarRepaso(id, true);
@@ -94,11 +97,12 @@ function reproductor({ pasos, modo, color, motivo, nombre, salida = '#/mapa', al
   }
 
   function terminar(exito) {
-    terminado = true; ejercicio = null; fase = 'fin'; pie.remove(); vidas && vidas.remove();
+    terminado = true; ejercicio = null; fase = 'fin'; pie.remove(); vidas && vidas.remove(); guardian && guardian.el.remove();
     sonar(exito ? 'fin' : 'derrota');
-    if (exito) hipervelocidad();
-    const resultado = alTerminar({ exito, aciertos: preguntas - fallados.size, total: preguntas, fallos: fallados.size });
+    iluminar(exito ? gana : color, 'final'); if (exito) acelerar();
+    const resultado = alTerminar({ exito, aciertos: preguntas - fallados.size, total: preguntas, fallos: fallados.size, saltados });
     zona.replaceChildren(resultado); scrollTo(0, 0);
+    if (exito) estallido(resultado.querySelector('.nucleo, .mascota'), color);
     resultado.querySelector('h1')?.focus({ preventScroll: true });
   }
 
@@ -110,18 +114,33 @@ function reproductor({ pasos, modo, color, motivo, nombre, salida = '#/mapa', al
   }
   document.addEventListener('keydown', teclas);
   pintarVidas(); siguiente();
-  return { pantalla: true, titulo: nombre, el, alSalir: () => document.removeEventListener('keydown', teclas) };
+  return { pantalla: true, titulo: nombre, color, el, alSalir: () => document.removeEventListener('keydown', teclas) };
 }
 
-function resultado({ animo = 'feliz', titulo, texto, cifras = [], premio, acciones }) {
+/** Cuenta hacia arriba una cifra como «+15» o «92%» sin perder su prefijo ni su sufijo. */
+function contar(texto) {
+  const [, antes, numero, despues] = String(texto).match(/^(\D*)(\d+)(.*)$/) || [], el = h('b', null, texto);
+  if (!numero || menosMovimiento()) return el;
+  const inicio = performance.now() + 350;
+  const paso = (t) => {
+    const k = Math.min(1, Math.max(0, (t - inicio) / 800));
+    el.textContent = `${antes}${Math.round(numero * (1 - (1 - k) ** 3))}${despues}`;
+    if (k < 1) requestAnimationFrame(paso);
+  };
+  el.textContent = `${antes}0${despues}`; requestAnimationFrame(paso);
+  setTimeout(() => { el.textContent = texto; }, 1400);   // valor final garantizado aunque la pestaña esté oculta
+  return el;
+}
+
+function resultado({ animo = 'celebra', trofeo, titulo, texto, cifras = [], premio, acciones }) {
   const novedades = premio ? [
     premio.nivel && ['xp', `Nivel ${premio.nivel.n}: ${premio.nivel.rango}`, 'Subiste de nivel'],
     premio.rachaNueva && ['racha', plural(premio.rachaNueva, 'día de racha', 'días de racha'), premio.rachaNueva === 1 ? 'Vuelve mañana para mantenerla' : 'Sigue así'],
     ...premio.misiones.map((m) => ['diana', m.texto, 'Misión cumplida, +5 XP']),
     ...premio.logros.map((l) => [l.icono, l.nombre, l.texto]),
   ].filter(Boolean) : [];
-  return h('section', { class: 'resultado entra' }, mascota(animo, 'flota'), h('h1', { tabIndex: -1 }, titulo), h('p', null, texto),
-    cifras.length > 0 && h('ul', { class: 'cifras' }, cifras.map(([valor, rotulo]) => h('li', null, h('b', null, valor), h('span', null, rotulo)))),
+  return h('section', { class: 'resultado entra' }, trofeo ? h('div', { class: 'trofeo' }, trofeo, mascota(animo, 'flota')) : mascota(animo, 'flota'), h('h1', { tabIndex: -1 }, titulo), h('p', null, texto),
+    cifras.length > 0 && h('ul', { class: 'cifras' }, cifras.map(([valor, rotulo]) => h('li', null, contar(valor), h('span', null, rotulo)))),
     novedades.length > 0 && h('ul', { class: 'novedades' }, novedades.map(([ic, a, b], i) => h('li', { style: `--i:${i}` }, icono(ic), h('div', null, h('b', null, a), h('span', null, b))))),
     h('div', { class: 'resultado-acciones' }, acciones.map(([t, href, clase = '']) => h('a', { class: `boton grande ${clase}`, href }, t))));
 }
@@ -135,7 +154,7 @@ export function vistaLeccion(id) {
     pasos: leccion.pasos.map((paso, i) => ({ paso, id: `${id}:${i}` })), modo: 'leccion', color: sector.color, motivo: sector.motivo, nombre: leccion.titulo,
     alTerminar(r) {
       const premio = registrar({ tipo: 'leccion', id, perfecta: r.fallos === 0 });
-      for (const p of leccion.pasos) if (p.t === 'lab') sumar(premio, registrar({ tipo: 'lab', id: p.lab }));
+      for (const p of leccion.pasos) if (p.t === 'lab' && !r.saltados.has(p.lab)) sumar(premio, registrar({ tipo: 'lab', id: p.lab }));
       return resultado({
         titulo: r.fallos === 0 ? 'Lección perfecta' : 'Lección completada', texto: leccion.resumen, premio,
         cifras: [[`+${premio.xp}`, 'XP'], [precision(r), 'a la primera']],
@@ -151,7 +170,7 @@ export function vistaJefe(id) {
   if (!sector || !abierto(sector)) return null;
   const proximo = sectores[sector.n];
   return reproductor({
-    pasos: barajar(sector.jefe.preguntas.map((paso, i) => ({ paso, id: `${id}-jefe:${i}` }))), modo: 'jefe', color: sector.color, motivo: sector.motivo, nombre: sector.jefe.titulo,
+    pasos: barajar(sector.jefe.preguntas.map((paso, i) => ({ paso, id: `${id}-jefe:${i}` }))), modo: 'jefe', color: '#FFA23F', gana: sector.color, motivo: sector.motivo, nombre: sector.jefe.titulo,
     alTerminar(r) {
       if (!r.exito) {
         return resultado({ animo: 'ups', titulo: 'Escudos agotados', texto: 'Lo que fallaste ya está en tu repaso. Refuérzalo y vuelve a intentarlo.',
@@ -159,7 +178,7 @@ export function vistaJefe(id) {
       }
       const premio = registrar({ tipo: 'jefe', id });
       return resultado({
-        titulo: 'Núcleo conseguido', premio, texto: proximo ? `Superaste «${sector.jefe.titulo}». Se abrió el sector ${proximo.n}: ${proximo.titulo}.` : 'Reuniste los 12 núcleos. Ya tienes el mapa completo de la IA: ahora toca construir.',
+        titulo: 'Núcleo conseguido', trofeo: nucleo(sector.color), premio, texto: proximo ? `Superaste «${sector.jefe.titulo}». Se abrió el sector ${proximo.n}: ${proximo.titulo}.` : 'Reuniste los 12 núcleos. Ya tienes el mapa completo de la IA: ahora toca construir.',
         cifras: [[`+${premio.xp}`, 'XP'], [precision(r), 'de acierto'], [`${Object.keys(estado.jefes).length}/12`, 'núcleos']],
         acciones: [['Volver al mapa', '#/mapa']],
       });
@@ -172,7 +191,7 @@ export function vistaRepasar() {
   const pasos = (pendientes.length ? pendientes : barajar(preguntasVistas()).map(pregunta).filter(Boolean)).slice(0, 10);
   if (!pasos.length) { location.replace('#/repaso'); return { el: h('div') }; }
   return reproductor({
-    pasos, modo: 'repaso', color: '#6FE0FF', motivo: 'embeddings', nombre: 'Repaso', salida: '#/repaso',
+    pasos, modo: 'repaso', color: '#6EEEFF', motivo: 'embeddings', nombre: 'Repaso', salida: '#/repaso',
     alTerminar(r) {
       const premio = registrar({ tipo: 'repaso' }), quedan = vencidas().length;
       return resultado({

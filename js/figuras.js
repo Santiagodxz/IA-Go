@@ -1,8 +1,10 @@
 // Figuras que acompañan a la teoría. El contenido solo aporta datos.
 import { h, rico, pct } from './util.js';
 import { icono } from './iconos.js';
+import { escena } from './escenas.js';
 
 const TIPOS = {
+  escena,
   flujo: (pasos) => h('ol', { class: 'fig-flujo' }, pasos.map((p, i) => h('li', { style: `--i:${i}` }, rico(p), i < pasos.length - 1 && icono('flecha', 'fig-flecha')))),
   capas: (capas) => capas.reduceRight((dentro, nombre) => h('div', { class: 'fig-capa' }, h('span', null, nombre), dentro), null),
   barras: (filas) => {
@@ -20,5 +22,5 @@ const TIPOS = {
 
 export function figura(fig) {
   const [tipo, datos] = Object.entries(fig)[0];
-  return h('div', { class: 'figura' }, TIPOS[tipo](datos));
+  return h('div', { class: `figura${tipo === 'escena' ? ' con-escena' : ''}` }, TIPOS[tipo](datos));
 }

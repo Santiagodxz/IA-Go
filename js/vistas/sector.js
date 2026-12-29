@@ -10,10 +10,10 @@ export function vistaSector(id) {
   if (!s) return null;
   const labs = LABS.filter((l) => l.sector === id);
   return {
-    titulo: s.titulo, nav: 'mapa',
+    titulo: s.titulo, nav: 'mapa', color: s.color,
     el: h('div', { class: 'pagina guia', style: `--c:${s.color}` },
       h('a', { class: 'volver', href: '#/mapa' }, icono('atras'), 'Mapa'),
-      h('header', { class: 'guia-cab' }, planeta(s.motivo, s.color), h('div', null, h('p', { class: 'sector-num' }, `Sector ${s.n}`), h('h1', null, s.titulo), h('p', null, s.lema))),
+      h('header', { class: 'guia-cab' }, planeta(s.motivo, s.color, '', { oculto: !abierto(s) }), h('div', null, h('p', { class: 'sector-num' }, `Sector ${s.n}`), h('h1', null, s.titulo), h('p', null, s.lema))),
       s.lecciones.map((l, i) => h('section', { class: 'tarjeta' }, h('h2', null, l.titulo), h('p', null, l.resumen),
         h('ul', { class: 'claves' }, l.pasos.filter((p) => p.t === 'teoria' && p.clave).map((p) => h('li', null, rico(p.clave)))),
         leccionAbierta(s, i) && h('a', { class: 'boton secundario', href: `#/leccion/${l.id}` }, 'Abrir lección'))),

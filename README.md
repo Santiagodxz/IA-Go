@@ -10,6 +10,8 @@ Plataforma para aprender inteligencia artificial paso a paso, con lecciones cort
 - **Un desafío por sector** con tres escudos. Superarlo abre el siguiente, así que quien ya sabe puede avanzar rápido.
 - **Repaso espaciado**: lo que se falla vuelve a los 1, 3 y 7 días.
 - XP, niveles, racha, misiones diarias y logros.
+- **Go, un robot copiloto en 3D** que sigue el cursor y reacciona a tus respuestas.
+- **Un planeta 3D por sector**, generado con WebGL, y **61 ilustraciones animadas** que explican los conceptos.
 - Glosario con buscador y una guía por sector con fuentes para profundizar.
 
 ## La ruta
@@ -49,7 +51,7 @@ En el repositorio: **Settings → Pages → Deploy from a branch → `main` / `(
 
 ```
 index.html
-css/                    estilos: base, mapa, lección y páginas
+css/                    estilos: base, mapa, lección, páginas y gráficos
 js/
   app.js                arranque y navegación
   estado.js             progreso, niveles, racha, misiones, logros y repaso
@@ -57,7 +59,16 @@ js/
   ejercicios.js         tipos de ejercicio
   laboratorios.js       laboratorios interactivos
   figuras.js            figuras de la teoría
+  escenas.js            ilustraciones animadas de los conceptos (SVG)
+  planetas.js           planeta de cada sector, con versión plana de respaldo
+  gpu.js                motor WebGL que dibuja los planetas y el robot
+  superficies.js        sombreadores de cada planeta
+  reliquias.js          núcleos y guardianes de los desafíos
+  mascota.js            el robot en pantalla, con sus estados de ánimo
+  robot.js              modelo 3D del robot (sombreador)
+  cuadricula.js         fondo: suelo de luz, estelas y celebraciones
   vistas/               una por pantalla
+img/                    imágenes del robot para cuando no hay WebGL
 contenido/
   indice.json           orden de los sectores
   sectores/*.json       lecciones, desafíos y fuentes
@@ -72,7 +83,7 @@ Cada sector es un archivo JSON con 4 lecciones y un desafío (`jefe`). Los pasos
 
 | `t` | Campos | Nota |
 |---|---|---|
-| `teoria` | `h`, `p`, `clave`, `fig` | `fig`: `flujo`, `capas`, `barras`, `tabla`, `codigo` o `chat` |
+| `teoria` | `h`, `p`, `clave`, `fig` | `fig`: `escena`, `flujo`, `capas`, `barras`, `tabla`, `codigo` o `chat` |
 | `opcion` | `q`, `o`, `x` | La primera opción es la correcta; se barajan al mostrarse |
 | `varias` | `q`, `si`, `no`, `x` | Hay que marcar todas las de `si` |
 | `vf` | `q`, `r`, `x` | `r` es `true` o `false` |
@@ -81,6 +92,8 @@ Cada sector es un archivo JSON con 4 lecciones y un desafío (`jefe`). Los pasos
 | `completa` | `q`, `f`, `r`, `e`, `codigo`, `x` | `___` marca cada hueco; `e` son fichas de más |
 | `clasifica` | `q`, `g`, `x` | Grupos con sus elementos |
 | `lab` | `q`, `lab`, `x` | Identificador del laboratorio |
+
+`{"escena": "nombre"}` muestra una de las ilustraciones de `js/escenas.js`; el validador comprueba que exista.
 
 `x` es la explicación que aparece al responder. En los textos se admite `**negrita**` y `` `código` ``.
 
@@ -92,6 +105,12 @@ python herramientas/validar_contenido.py --enlaces
 ```
 
 La segunda opción también comprueba que las fuentes respondan.
+
+## Gráficos y rendimiento
+
+Un solo contexto WebGL dibuja los planetas y el robot a unos 30 cuadros por segundo, solo los que están en pantalla. Si el equipo no da abasto, baja la resolución. Sin WebGL se usan planetas planos e imágenes del robot, y la app funciona igual.
+
+Las animaciones se apagan desde el perfil o con la opción «reducir movimiento» del sistema.
 
 ## Privacidad
 

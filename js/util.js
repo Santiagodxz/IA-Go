@@ -62,5 +62,6 @@ export function dia(desplazamiento = 0, desde = new Date()) {
 }
 
 export const sinTildes = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-export const menosMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Animaciones apagadas, por el sistema o por el ajuste del perfil (clase `quieto`). */
+export const menosMovimiento = () => document.documentElement.classList.contains('quieto') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;

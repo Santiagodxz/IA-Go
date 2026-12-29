@@ -2,7 +2,7 @@
 import { h, plural } from './util.js';
 import { icono } from './iconos.js';
 import { mascota } from './mascota.js';
-import { iniciarEstrellas, calmar } from './estrellas.js';
+import { iniciarFondo, iluminar, calmar } from './cuadricula.js';
 import { estado, nivel, racha, vencidas } from './estado.js';
 import { cargarContenido } from './contenido.js';
 import { vistaInicio } from './vistas/inicio.js';
@@ -27,7 +27,7 @@ let limpiar = null;
 function navegacion(activa) {
   const pendientes = vencidas().length;
   return h('nav', { class: 'nav', 'aria-label': 'Principal' },
-    h('a', { class: 'marca', href: '#/mapa', 'aria-label': 'IA-Go, ir al mapa' }, mascota('normal'), h('span', null, 'IA-Go')),
+    h('a', { class: 'marca', href: '#/mapa', 'aria-label': 'IA-Go, ir al mapa' }, mascota('normal', 'busto'), h('span', null, 'IA-Go')),
     h('ul', null, NAV.map(([ruta, nombre, ic]) => h('li', null, h('a', { href: `#/${ruta}`, 'aria-current': ruta === activa ? 'page' : null }, icono(ic), h('span', null, nombre),
       ruta === 'repaso' && pendientes > 0 && h('b', { class: 'nav-aviso', 'aria-label': plural(pendientes, 'pregunta pendiente', 'preguntas pendientes') }, pendientes))))));
 }
@@ -50,7 +50,7 @@ function mostrar() {
   const vista = crear && crear(...params);
   if (!vista) { location.replace('#/mapa'); return; }
   limpiar?.(); limpiar = vista.alSalir || null;
-  calmar();
+  calmar(true); iluminar(vista.color, vista.plano || (vista.pantalla ? 'leccion' : 'pagina'));
   document.title = vista.titulo ? `${vista.titulo} · IA-Go` : 'IA-Go: aprende inteligencia artificial';
   document.body.className = vista.pantalla ? 'pantalla' : '';
   app.replaceChildren(...(vista.pantalla ? [vista.el]
@@ -62,7 +62,8 @@ function mostrar() {
 export const refrescar = mostrar;
 
 async function arrancar() {
-  iniciarEstrellas(document.getElementById('estrellas'));
+  document.documentElement.classList.toggle('quieto', !estado.movimiento);
+  iniciarFondo(document.getElementById('suelo'), document.getElementById('luces'));
   try {
     await cargarContenido();
   } catch (error) {

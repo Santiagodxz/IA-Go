@@ -31,7 +31,7 @@ function vistaLab(lab) {
     premio.replaceChildren(icono('listo'), h('span', null, `¡Reto superado! +${r.xp} XP`));
   }
   return {
-    titulo: lab.nombre, nav: 'laboratorio',
+    titulo: lab.nombre, nav: 'laboratorio', color: s.color,
     el: h('div', { class: 'pagina pagina-lab', style: `--c:${s.color}` },
       h('a', { class: 'volver', href: '#/laboratorio' }, icono('atras'), 'Laboratorio'),
       h('header', { class: 'pagina-cab' }, h('h1', null, lab.nombre), h('p', null, lab.texto)),

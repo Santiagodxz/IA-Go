@@ -13,7 +13,7 @@ import urllib.request
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CONTENIDO = RAIZ / "contenido"
-FIGURAS = {"flujo", "capas", "barras", "tabla", "codigo", "chat"}
+FIGURAS = {"flujo", "capas", "barras", "tabla", "codigo", "chat", "escena"}
 CAMPOS = {
     "teoria": {"h", "p"}, "opcion": {"q", "o", "x"}, "vf": {"q", "r", "x"}, "varias": {"q", "si", "no", "x"},
     "pares": {"q", "p", "x"}, "orden": {"q", "o", "x"}, "completa": {"q", "f", "r", "x"},
@@ -21,6 +21,7 @@ CAMPOS = {
 }
 OPCIONALES = {"teoria": {"clave", "fig"}, "completa": {"e", "codigo"}}
 LABS = set(re.findall(r"\{ id: '(\w+)', nombre:", (RAIZ / "js" / "laboratorios.js").read_text(encoding="utf-8")))
+ESCENAS = set(re.findall(r"^  (\w+): \(\) =>", (RAIZ / "js" / "escenas.js").read_text(encoding="utf-8"), re.M))
 errores = []
 
 
@@ -53,6 +54,8 @@ def revisar_paso(donde, paso):
         errores.append(f"{donde}: laboratorio desconocido «{paso['lab']}»")
     if "fig" in paso and (len(paso["fig"]) != 1 or not set(paso["fig"]) <= FIGURAS):
         errores.append(f"{donde}: figura no válida")
+    if (escena := paso.get("fig", {}).get("escena")) and escena not in ESCENAS:
+        errores.append(f"{donde}: escena desconocida «{escena}»")
     return None
 
 

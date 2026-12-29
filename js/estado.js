@@ -3,7 +3,7 @@ import { dia } from './util.js';
 
 const CLAVE = 'ia-go:v1';
 const inicial = () => ({
-  version: 1, nombre: '', meta: 30, sonido: true, xp: 0,
+  version: 1, nombre: '', meta: 30, sonido: true, movimiento: true, xp: 0,
   lecciones: {},          // id -> { veces, perfecta }
   jefes: {},              // id de sector -> fecha en que se superó
   labs: {},               // id de laboratorio -> true

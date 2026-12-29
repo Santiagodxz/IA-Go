@@ -1,0 +1,95 @@
+/* Piezas dibujadas: robot, núcleos, guardián e ilustraciones animadas */
+
+/* ---------- robot ---------- */
+.mascota { filter: drop-shadow(0 0 .7rem rgb(110 238 255 / .3)); }
+.mascota.busto { aspect-ratio: 6 / 7; filter: none; overflow: hidden; -webkit-mask: linear-gradient(#000 80%, transparent 98%); mask: linear-gradient(#000 80%, transparent 98%); }
+.mascota.busto img { inset: 1% auto auto -21%; width: 142%; height: 142%; }   /* mismo encuadre que el 3D */
+.dialogo .mascota { width: 7.5rem; margin-top: -.5rem; }
+.cargando .mascota { width: 11rem; }
+
+/* ---------- núcleos ---------- */
+.nucleo { display: block; width: 5rem; height: auto; overflow: visible; }
+.nucleo-halo { animation: baliza2 1.8s ease-in-out infinite alternate; }
+.nucleo.vacio { color: #1d5063; }
+.nucleos { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr)); gap: 1.25rem .5rem; }
+.nucleos li { display: grid; justify-items: center; align-content: start; gap: .2rem; text-align: center; font-size: .8438rem; line-height: 1.3; color: var(--suave); }
+.nucleos .ganado { color: var(--texto); }
+.nucleos .nucleo { width: 4.25rem; }
+.trofeo { position: relative; display: grid; place-items: center; width: 15rem; height: 13rem; isolation: isolate; }
+.trofeo::before { content: ''; position: absolute; z-index: -1; inset: -3rem -2rem; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c) 34%, transparent), transparent); animation: baliza2 2.4s ease-in-out infinite alternate; }
+.trofeo .nucleo { width: 10.5rem; animation: surgir 700ms var(--salida) backwards; }
+.trofeo .mascota { position: absolute; width: 8rem; right: -2.75rem; bottom: -1.5rem; }
+@keyframes baliza2 { from { opacity: .7; } to { opacity: 1; } }
+@keyframes surgir { from { opacity: 0; transform: scale(.4); } }
+
+/* ---------- guardián ---------- */
+.modo-jefe main { align-content: center; }
+.guardian { --ojo: var(--c); display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+.guardian svg { width: 7.5rem; flex: none; overflow: visible; }
+.guardian > div { line-height: 1.4; } .guardian span { display: block; font: 400 1.0625rem/1.4 var(--titulos); color: var(--c); text-shadow: 0 0 1.1rem color-mix(in srgb, var(--c) 60%, transparent); } .guardian b { font-weight: 400; color: var(--suave); font-size: .9375rem; }
+.guardian-seg { fill: none; stroke-width: 5; filter: drop-shadow(0 0 4px var(--ojo)); stroke-linecap: round; transition: transform 520ms var(--salida), opacity 520ms, stroke var(--medio); }
+.guardian-seg.roto { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+.guardian-seg.gastado { stroke: var(--mal); opacity: .5; }
+.guardian-iris { transform-box: fill-box; transform-origin: center; animation: vigilar 5.5s ease-in-out infinite; }
+.guardian-parpado { transition: transform var(--medio) var(--salida); }
+.guardian.golpe .guardian-cuerpo { transform-origin: 100px 100px; animation: impacto 420ms; } .guardian.golpe .guardian-parpado { transform: translateY(15px); }
+.guardian.ataque { --ojo: var(--mal); } .guardian.ataque .guardian-parpado { transform: translateY(7px); } .guardian.ataque .guardian-ojo { transform-origin: 100px 100px; animation: disparo 460ms; }
+@keyframes vigilar { 0%, 100% { transform: none; } 20%, 35% { transform: translate(5px, 3px); } 55%, 75% { transform: translate(-6px, 1px); } }
+@keyframes impacto { 25% { transform: translateX(-7px) rotate(-5deg) scale(.95); } 60% { transform: translateX(5px) rotate(3deg); } }
+@keyframes disparo { 30% { transform: scale(1.35); } }
+@media (max-width: 47.99rem) { .guardian { margin-bottom: 1rem; } .guardian svg { width: 5.25rem; } }
+
+/* ---------- ilustraciones ---------- */
+.escena { display: block; width: 100%; max-width: 34rem; margin: 0 auto; }
+.escena text { font-family: var(--lectura); fill: var(--texto); text-anchor: middle; }
+.escena .i { text-anchor: start; } .escena .f { text-anchor: end; } .escena .sv { fill: var(--suave); }
+.escena .ti { font-weight: 600; } .escena .gr { font: 400 20px var(--titulos); } .escena .sobre { fill: #fff; font-weight: 600; } .escena .ra { fill: var(--sol); }
+.escena .c { fill: var(--c); } .escena .hi { fill: #d8f8ff; } .escena .so { fill: var(--sol); } .escena .bi { fill: var(--bien); } .escena .ma { fill: var(--mal); } .escena .mah { fill: #5e1b24; }
+.escena .pa { fill: #0a2530; } .escena .ho { fill: #010409; } .escena .li { fill: #2b6d82; } .escena .tx { fill: var(--texto); } .escena .ng { fill: #00161c; }
+/* Las cajas son tubos de luz: contorno encendido y cristal apenas teñido. Puntos, celdas y barras finas quedan llenos. */
+.escena rect { stroke-width: 1.5; } .escena rect.mah { stroke: var(--mal); }
+.escena rect.pa { fill: #051620; stroke: #35809a; } .escena rect.ho { stroke: #17475a; } .escena rect.li { fill: #0d2f3b; stroke: #35809a; }
+.escena rect.c { fill: color-mix(in srgb, var(--c) 26%, #010409); stroke: var(--c); } .escena rect.hi { fill: color-mix(in srgb, #d8f8ff 24%, #010409); stroke: #d8f8ff; } .escena rect.so { fill: color-mix(in srgb, var(--sol) 26%, #010409); stroke: var(--sol); }
+.escena circle + .sobre { fill: #00161c; } .escena rect + .tz.ng { stroke: #fff; }
+.escena rect.bi { fill: color-mix(in srgb, var(--bien) 22%, #010409); stroke: var(--bien); } .escena rect.ma { fill: color-mix(in srgb, var(--mal) 26%, #010409); stroke: var(--mal); }
+.escena rect.lleno:not(.ho) { stroke: none; } .escena rect.lleno.c { fill: var(--c); } .escena rect.lleno.hi { fill: #d8f8ff; } .escena rect.lleno.so { fill: var(--sol); } .escena rect.lleno.bi { fill: var(--bien); } .escena rect.lleno.ma { fill: var(--mal); } .escena rect.lleno.li { fill: #2b6d82; } .escena rect.lleno.pa { fill: #0a2530; }
+.escena .naranja { fill: var(--sol); } .escena .gris { fill: #a9bcc3; } .escena .negro { fill: #0a171c; stroke: #7fa9b4; stroke-width: 1.500; } .escena .negro + circle, .escena .negro + circle + circle { fill: var(--sol); }
+.escena .tz { fill: none; stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; stroke: var(--linea-viva); }
+.escena .tz.c { stroke: var(--c); } .escena .tz.hi { stroke: #d8f8ff; } .escena .tz.so { stroke: var(--sol); } .escena .tz.bi { stroke: var(--bien); } .escena .tz.ma { stroke: var(--mal); } .escena .tz.tx { stroke: var(--texto); } .escena .tz.sv { stroke: #7fa9b4; } .escena .tz.li { stroke: #2b6d82; } .escena .tz.ng { stroke: #00161c; }
+.escena .fina { stroke-width: 1.500; } .escena .gruesa { stroke-width: 4; } .escena .punteada { stroke-dasharray: 5 6; }
+.escena .velo { opacity: .22; } .escena .velo2 { opacity: .4; } .escena .apagado { opacity: .38; } .escena .capa { opacity: .9; }
+.escena .anillo { stroke: #010409; stroke-width: 2; } .escena .anillo2 { stroke: var(--c); stroke-width: 2.500; }
+.escena .brilla { filter: drop-shadow(0 0 5px color-mix(in oklab, var(--c) 70%, transparent)); }
+
+.escena g { transform-box: fill-box; transform-origin: center; }
+.fluye { stroke-dasharray: 7 7; animation: fluir 900ms linear infinite; } .fluye.lento { stroke-dasharray: 3 11; animation-duration: 1.300s; }
+.escena .traza { stroke-dasharray: 100; animation: trazar 1.800s ease-out backwards; }
+.escena .crece { transform-origin: bottom; animation: crecer 700ms calc(200ms + var(--i) * 110ms) var(--salida) backwards; }
+.escena .estira { transform-origin: left; animation: estirar 700ms calc(200ms + var(--i) * 160ms) var(--salida) backwards; }
+.escena .aparece { animation: aparecer 460ms calc(150ms + var(--i) * 170ms) var(--salida) backwards; }
+.escena .llega { animation: llegar 900ms calc(400ms + var(--i) * 350ms) var(--salida) backwards; }
+.escena .late { animation: latir 1.200s ease-in-out infinite alternate; }
+.escena .vaiven { animation: mecer 1.700s calc(var(--i) * -500ms) ease-in-out infinite alternate; }
+.escena .parpadea { animation: atenuar 1.600s calc(var(--i) * -400ms) ease-in-out infinite alternate; }
+.escena .enciende { animation: encenderse 2.400s calc(var(--i) * 420ms) infinite; }
+.escena .turno { animation: turnar 5s calc(var(--i) * 500ms) linear infinite; }
+.escena .turno3 { animation: turnar3 3.600s calc(var(--i) * 1.200s) ease-in-out infinite; }
+.escena .perilla { animation: deslizar 1.500s calc(var(--i) * -600ms) ease-in-out infinite alternate; }
+.escena .abre { transform-box: view-box; transform: rotate(var(--g)); animation: abrir 1.200s calc(300ms + var(--i) * 250ms) var(--salida) backwards; }
+.escena .recorre { offset-rotate: 0deg; offset-distance: 70%; animation: recorrer 2.600s ease-in-out infinite alternate; }
+.escena .cambia { opacity: 0; animation: cambiar 6s calc(var(--i) * 2s) infinite; } .escena .cambia[style*="--i:0"] { opacity: 1; }
+@keyframes fluir { to { stroke-dashoffset: -14; } }
+@keyframes trazar { from { stroke-dashoffset: 100; } }
+@keyframes estirar { from { transform: scaleX(0); } }
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+@keyframes llegar { from { opacity: 0; transform: translateX(-70px) scale(.6); } }
+@keyframes latir { from { transform: scale(.94); } to { transform: scale(1.080); } }
+@keyframes mecer { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+@keyframes atenuar { from { opacity: 1; } to { opacity: .42; } }
+@keyframes encenderse { 0%, 45%, 100% { filter: none; } 14% { filter: brightness(1.12) drop-shadow(0 0 6px #fff); } }
+@keyframes turnar { 0%, 9.900% { opacity: 1; } 10%, 100% { opacity: .42; } }
+@keyframes turnar3 { 0%, 30% { filter: brightness(1.250); transform: scale(1.060); } 38%, 100% { filter: none; transform: none; } }
+@keyframes deslizar { from { transform: translateX(-20px); } to { transform: translateX(20px); } }
+@keyframes abrir { from { transform: rotate(0deg); } }
+@keyframes recorrer { from { offset-distance: 0; } to { offset-distance: 100%; } }
+@keyframes cambiar { 0%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
